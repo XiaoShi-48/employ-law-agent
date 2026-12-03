@@ -4,7 +4,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from employ_law_agent.config import PDF_PATH, SECTIONS_PATH
 
-
+#get the header line, return true
 def is_header_line(line: str) -> bool:
     parts = line.split()
     return (
@@ -14,7 +14,7 @@ def is_header_line(line: str) -> bool:
         or line.endswith("Laws of Malaysia Act 265")
     )
 
-
+#strip page headers, footers' note, DELETED/OMITTED sections
 def clean_page(text: str) -> list[str]:
     raw = [l.strip() for l in text.splitlines() if l.strip()]
     for _ in range(4):
@@ -23,19 +23,28 @@ def clean_page(text: str) -> list[str]:
 
     kept = []
     for line in raw:
-        if line.startswith("*NOTE"):
+        if line.startswith("*NOTE"): #end of page
             break
-        if line.startswith("WJW"):
+        if line.startswith("WJW"): #skip
             continue
-        if line[0].isdigit() and ("(Deleted" in line or "(Omitted" in line):
+        if line[0].isdigit() and ("(Deleted" in line or "(Omitted" in line): #skip
             continue
-        kept.append(line)
+        kept.append(line) #remaining line append to kept list
     return kept
 
-
+#Use a list when you need to add/remove items in order; 
+#Use a dict when you need to look things up by name/ID; 
+#Use a tuple when bundling a fixed group of values that shouldn't change.
 def parse_toc(lines: list[str]) -> tuple[dict[str, str], list[str], int]:
     start = lines.index("ARRANGEMENT OF SECTIONS")
-    end = next(i for i, l in enumerate(lines) if l.startswith("An Act relating to employment"))
+
+    for i, l in enumerate(lines):
+        if l.startswith("An Act relating to employment"):
+            end = i
+            break
+
+                    #list[from : to]
+                    #start + 1 means skip the start (arrangement....)
     toc_lines = lines[start + 1:end]
 
     toc: dict[str, str] = {}
@@ -51,38 +60,55 @@ def parse_toc(lines: list[str]) -> tuple[dict[str, str], list[str], int]:
         if skip:
             continue
 
-        cleaned = re.sub(r"\b(\d+)\s+([a-zA-Z]{1,3})\.", r"\1\2.", line)
-        parts = re.split(r"(?=\b\d+[a-zA-Z]{0,3}\.\s+)", cleaned)
+        #Fix broken section numbers like "60 a. Hours of work" -> "60a. Hours of work"
+        #max " " to split is 2
+        words = line.split(" ", 2)
+        if (
+            len(words) >= 3
+            and words[0].isdigit()
+            and words[1].endswith(".")
+            and words[1][:-1].isalpha()
+            and len(words[1]) <= 4
+        ):
+            line = f"{words[0]}{words[1]} {words[2]}"
 
-        for part in parts:
-            part = part.strip()
-            if not part:
-                continue
-            number, dot, title = part.partition(". ")
-            if dot and number[:1].isdigit() and number.isalnum() and len(number) <= 5:
-                last = number.lower()
-                toc[last] = title.strip()
-                order.append(last)
-            elif last:
-                toc[last] += " " + part
+        #Extract section number and title (or append wrapped lines)
+        number, dot, title = line.partition(". ")
+        if dot and number[:1].isdigit() and number.isalnum() and len(number) <= 5:
+            last = number.lower()
+            toc[last] = title.strip()
+            order.append(last)
+        elif last:
+            toc[last] += " " + line
 
     return toc, order, end
 
-
+#rejoins wrapped lines but keeps (1), (2) subsections on separate line
 def join_lines(lines: list[str]) -> str:
+    #stitch PDF line-wraps back into paragraph
+    #start new line only for subsections like (1), (2)
     out: list[str] = []
     for line in lines:
+        #if out is empty
         if not out or (line.startswith("(") and line[1:2].isdigit()):
             out.append(line)
+        #if out is not empty
         else:
+            #append wrapped continuation text onto the current paragraph
             out[-1] += " " + line
     return "\n".join(out)
 
 
 def _norm(s: str) -> str:
+    #split by space (prevent extra whitespaces in-btw)
+    #then join back
     return " ".join(s.split()).lower()
 
+#extract_sections walks the body and starts a new section when a line looks like "60A. ..." 
+#and the number is in the TOC 
 
+#and is no more than 5 positions ahead of the last section (0 < idx - pos <= 5). 
+#Ordering check is a good guard against stray numbered lines.
 def extract_sections(pdf_path: Path = PDF_PATH) -> list[dict[str, str]]:
     pages = [p.extract_text() or "" for p in PdfReader(str(pdf_path)).pages]
     lines: list[str] = []

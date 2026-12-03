@@ -1,115 +1,130 @@
+import argparse
 import time
+import uuid
+
 import pandas as pd
 from dotenv import load_dotenv
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_openrouter import ChatOpenRouter
-from employ_law_agent.config import GENERATOR_MODEL, INSUFFICIENT, JUDGE_MODEL, QUESTIONS_PATH, RESULTS_PATH
-from employ_law_agent.graph import (
-    GENERATE_PROMPT,
-    GROUNDING_PROMPT,
-    build_agent,
-    format_context,
-    get_citations,
-    initial_state,
-)
-from employ_law_agent.schemas import GroundingSchema
-from employ_law_agent.vectorstore import retrieve_docs
 
+from employ_law_agent.baseline import baseline_answer
+from employ_law_agent.common import format_context, get_citations
+from employ_law_agent.config import JUDGE_MODEL, QUESTIONS_PATH, RESULTS_PATH
+from employ_law_agent.graph import GROUNDING_PROMPT, build_agent, initial_state
+from employ_law_agent.schemas import CorrectnessSchema, GroundingSchema
+from employ_law_agent.scoring import score_answer, summarize
 
-def _parse_sections(x) -> set[str]:
-    return {s.strip() for s in str(x).split(";") if s.strip() and s.strip() != "nan"}
+CORRECTNESS_PROMPT = ChatPromptTemplate.from_messages([
+    ("system", "You grade an answer about the Malaysian Employment Act 1955 against a reference answer written by an expert."
+     "correct: states the key facts of the reference and nothing that contradicts it."
+     "partial: right but incomplete (a key fact or condition is missing)."
+     "incorrect: contradicts the reference, gives wrong numbers, or answers a different question."
+     "Ignore formatting, citations and extra detail that does not contradict the reference."),
+     ("human","Question: {question}\n\nReference answer: {reference}\n\nAnswer to grade: {answer}"),
+])
 
+def build_judges():
+    """A third model judges, so neither the generator nor the checker marks its own homework."""
+    judge_llm = ChatOpenRouter(model=JUDGE_MODEL)
+    grounding = GROUNDING_PROMPT | judge_llm.with_structured_output(GroundingSchema)
+    correctness = CORRECTNESS_PROMPT | judge_llm.with_structured_output(CorrectnessSchema)
 
-def run_evaluation() -> pd.DataFrame:
+    def check_faithful(docs, answer):
+        return grounding.invoke({"context": format_context(docs),
+                                 "answer": answer}).supported
+
+    def check_correct(question, reference, answer):
+        return correctness.invoke({"question": question, 
+                                   "reference": reference,
+                                   "answer": answer}).verdict
+
+    return check_faithful, check_correct
+
+def _run_baseline(question: str, qid) -> dict:
+    b = baseline_answer(question)
+    return { "answer": b["answer"],
+            "abstained": b["abstained"],
+            "retrieved": b["retrieved"],
+            "context_docs": b["documents",
+            "reason": "",
+            "path": "retrieve > generate",
+            "latency": b["latency"]]}
+
+def _make_agent_runner(agent):
+    def run(question: str, qid) -> dict:
+        start = time.time()
+        a = agent.invoke(initial_state(question), 
+                            {"configurable": {"thread_id": f"eval-{qid}-{uuid.uuid4().hex[:8]}"}})
+        return { "answer": a["answer"],
+                    "abstained": a["status"] == "abstained",
+                    "retrieved": a["documents"],
+                    "reason": a["abstain_reason"],
+                    "path": " > ".join(a["path"]),
+                    "latency": time.time() - start}
+    return run
+
+def _with_retry(fn, *args, tries: int = 3):
+    for attempt in range(tries):
+        try: 
+            return fn(*args)
+        except Exception as exc:
+            print(f" retry {attempt + 1}/{tries}: {exc}")
+            time.sleep(5 * (attempt + 1))
+    return None
+
+def run_evaluation(limit: int | None = None) -> pd.DataFrame:
     load_dotenv()
     questions = pd.read_csv(QUESTIONS_PATH)
+    if limit:
+        questions = questions.head(limit)
 
-    baseline_chain = GENERATE_PROMPT | ChatOpenRouter(model=GENERATOR_MODEL)
-    judge_chain = GROUNDING_PROMPT | ChatOpenRouter(model=JUDGE_MODEL).with_structured_output(GroundingSchema)
-    agent = build_agent()
+    check_faithful, check_correct = build_judges()
+    systems = [("baseline", _run_baseline),
+               ("agentic", _make_agent_runner(build_agent()))]
 
-    def baseline_answer(question: str) -> dict:
-        start = time.time()
-        docs = retrieve_docs(question)
-        answer = baseline_chain.invoke({"context": format_context(docs), "question": question, "feedback": ""}).content.strip()
-        return {
-            "answer": answer,
-            "documents": docs,
-            "abstained": INSUFFICIENT in answer,
-            "latency": time.time() - start,
-        }
-
-    def score(row, docs, answer: str, abstained: bool) -> dict:
-        expected = _parse_sections(row["expected_sections"])
-        retrieved = {d["section_no"] for d in docs}
-        cited = {c[2:] for c in get_citations(answer)}
-        should_abstain = row["expected_behaviour"] == "abstain"
-
-        out = {
-            "behaviour_ok": abstained == should_abstain,
-            "retrieval_hit": None,
-            "citation_ok": None,
-            "faithful": None,
-        }
-        if not should_abstain and expected:
-            out["retrieval_hit"] = bool(expected & retrieved)
-            out["citation_ok"] = bool(expected & cited) and cited <= (expected | retrieved)
-        if not abstained and docs:
-            verdict = judge_chain.invoke({"context": format_context(docs), "answer": answer})
-            out["faithful"] = verdict.supported
-        return out
-
+    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
     rows = []
-    for _, row in questions.iterrows():
-        q = row["question"]
-        for attempt in range(3):
-            try:
-                b = baseline_answer(q)
-                start = time.time()
-                a = agent.invoke(initial_state(q), {"configurable": {"thread_id": f"eval-{row['id']}"}})
-                a_latency = time.time() - start
-                a_abstained = a["status"] == "abstained"
+    for _, row in questions.iterrowss():
+        for name, runner in systems:
 
-                for name, docs, answer, abstained, latency in [
-                    ("baseline", b["documents"], b["answer"], b["abstained"], b["latency"]),
-                    ("agentic", a["documents"], a["answer"], a_abstained, a_latency),
-                ]:
-                    s = score(row, docs, answer, abstained)
-                    rows.append({
-                        "id": row["id"],
-                        "category": row["category"],
-                        "system": name,
-                        "abstained": abstained,
-                        "latency": latency,
-                        "answer": answer[:300],
-                        **s,
-                    })
-                break
-            except Exception as exc:
-                print(f"Retrying id={row['id']} (attempt {attempt + 1}/3): {exc}")
-                time.sleep(5 * (attempt + 1))
+            base = {"id": row["id"], 
+                    "category": row["category"],
+                    "system": name}
 
-        pd.DataFrame(rows).to_csv(RESULTS_PATH, index=False)
+            out = _with_retry(runner, row["question"], row["id"])
+
+            if out is None:
+                rows.append({**base, "outcome": "error"})
+                continue
+
+            rows.append({
+                **base,
+                "abstained": out["abstained"],
+                "abstained_reason": out["reason"],
+                "latency": out["latency"],
+                "path": out["path"],
+                "retrieved": ";".join(sorted(set(map(str, out["retrieved"])))),
+                "kept": ";".join(sorted({str(d["section_no"]) for d in out["context_docs"]})),
+                "cited": ";".join(get_citations(out["answer"])),
+                "answer": out["answer"],
+                **score_answer(row, out, check_faithful, check_correct),
+            })
+        pd.DataFrame(rows).to_csv(RESULTS_PATH, index=False)   # saved after every question
         print(f"Completed question {row['id']}/{len(questions)}")
 
     return pd.DataFrame(rows)
 
-
 def main() -> None:
-    results = run_evaluation()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=None, help="only run the first N questions (smoke test)")
+    results = run_evaluation(parser.parse_args().limit)
 
-    def frac(s):
-        s = s.dropna()
-        return f"{int(s.sum())}/{len(s)}"
-
-    summary = results.groupby("system").agg(
-        retrieval_hit=("retrieval_hit", frac),
-        citation_ok=("citation_ok", frac),
-        faithful=("faithful", frac),
-        behaviour_ok=("behaviour_ok", frac),
-        avg_latency_s=("latency", "mean"),
-    ).round(2)
+    summary, outcomes = summarize(results)
     print("\n=== Evaluation Summary ===")
-    print(summary)
+    print(summary.to_string())
+    print("\n=== Outcomes ===")
+    print(outcomes.to_string())
+    print(f"\nerrors: {int((results['outcome'] == 'error').sum())}  |  saved to {RESULTS_PATH}")
 
 
 if __name__ == "__main__":
