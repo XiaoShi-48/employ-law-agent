@@ -55,9 +55,10 @@ REWRITE_PROMPT = ChatPromptTemplate.from_messages([
 
 GROUNDING_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "You check an answer against its context. supported is true if EVERY factual claim in the answer "
-               "is supported by or directly entailed by the context, and every citation label points to a context item "
-               "that supports the claim. Accurate paraphrasing of statutory rules is allowed. "
-               "Otherwise list the unsupported claims."),
+               "is supported by or directly entailed by the context (including applying a statutory number, range, "
+               "or tier in the context to the user's specific number, such as 3 years falling within '2 years or more "
+               "but less than 5 years'), and every citation label points to a context item that supports the claim. "
+               "Accurate paraphrasing of statutory rules is allowed. Otherwise list the unsupported claims."),
     ("human", "Context:\n{context}\n\nAnswer:\n{answer}"),
 ])
 
