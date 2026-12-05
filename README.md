@@ -1,5 +1,3 @@
-Here is the updated, copy-paste-ready `README.md` reflecting your full-section expansion (`data/sections.json` lookup in `grade_documents`), structured two-part generation prompt, `meta-llama/llama-3.3-70b-instruct` judge model, no public demo link, and zero leftover citation tags:
-
 ```markdown
 # Corrective Agentic RAG System for Malaysian Employment Law (`employ-law-agent`)
 
