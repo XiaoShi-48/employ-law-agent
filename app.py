@@ -1,6 +1,6 @@
 import sys
 import uuid
-from dotenv import load_dotenv()
+from dotenv import load_dotenv
 from employ_law_agent.graph import build_agent, initial_state, get_citations
 
 def _ask(agent, question: str) -> None:
