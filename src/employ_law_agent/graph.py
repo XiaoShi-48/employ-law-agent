@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from functools import lru_cache
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openrouter import ChatOpenRouter
@@ -102,6 +105,25 @@ def retrieve(state: GraphState) -> dict:
     }
 
 
+@lru_cache(maxsize=1)
+def _load_full_sections() -> dict[str, dict]:
+    sections_path = Path(__file__).resolve().parents[2] / "data/sections.json"
+    if not sections_path.exists():
+        return {}
+    with sections_path.open(encoding="utf-8") as f:
+        data = json.load(f)
+
+    items = data if isinstance(data, list) else data.values()
+    return {
+        str(s["section_no"]): {
+            "section_no": str(s["section_no"]),
+            "section_title": s.get("section_title", ""),
+            "content": s.get("content") or s.get("text", ""),
+        }
+        for s in items
+    }
+
+
 def grade_documents(state: GraphState) -> dict:
     docs = state["documents"]
     numbered_docs = "\n\n".join(
@@ -110,6 +132,20 @@ def grade_documents(state: GraphState) -> dict:
     )
     result = _get_chains()["grade"].invoke({"question": state["question"], "numbered_docs": numbered_docs})
     kept = [docs[i] for i in result.relevant_ids if 0 <= i < len(docs)]
+
+    # Expand kept chunks to full statutory sections from data/sections.json
+    full_sections = _load_full_sections()
+    if kept and full_sections:
+        expanded = []
+        seen = set()
+        for d in kept:
+            sec_no = str(d["section_no"])
+            if sec_no in seen:
+                continue
+            seen.add(sec_no)
+            expanded.append(full_sections.get(sec_no, d))
+        kept = expanded
+
     return {"documents": kept, "path": state["path"] + [f"grade({len(kept)}/{len(docs)})"]}
 
 

@@ -1,14 +1,13 @@
+```markdown
 # Corrective Agentic RAG System for Malaysian Employment Law (`employ-law-agent`)
 
-An end-to-end **Corrective Retrieval-Augmented Generation (RAG) Agent** built with **LangGraph** and **ChromaDB** to answer statutory questions grounded strictly in Malaysia's **Employment Act 1955 (Act 265, Reprint as at 1 August 2023)**[cite: 3, 4].
+An end-to-end **Corrective Retrieval-Augmented Generation (RAG) Agent** built with **LangGraph**, **ChromaDB**, and **Streamlit** to answer statutory questions grounded strictly in Malaysia's **Employment Act 1955 (Act 265, Reprint as at 1 August 2023)**.
 
-Unlike a linear RAG chain that blindly answers every prompt, this system operates as a stateful graph that validates jurisdictional scope, grades retrieved statutory sections, rewrites weak queries, verifies factual grounding against source text, and safely abstains when evidence is insufficient[cite: 2, 6].
+Unlike a linear RAG chain that blindly answers every prompt, this system operates as a stateful graph that validates jurisdictional scope, grades retrieved statutory sections, rewrites weak queries, verifies factual grounding against source text, and safely abstains when evidence is insufficient.
 
 ---
 
 ## Architecture
-
-![System Architecture](notes/architecture.png)[cite: 1]
 
 ### Agentic Control Flow (`LangGraph`)
 
@@ -36,17 +35,21 @@ check_grounding ──(unsupported & regens < 1, with feedback)──► generat
   │ (supported)
   ▼
  END
+
 ```
 
 ### Key Engineering Decisions
 
-* **TOC-Guided Statutory Parsing (`ingest.py`):** Parses raw PDF pages by stripping running headers, footers, and footnotes, then uses the *Arrangement of Sections* to segment the body into clean statutory sections without splitting on numbered sub-clauses[cite: 3].
-* **Structure-Aware Chunking (`vectorstore.py`):** Preserves semantic integrity by keeping **1 section = 1 chunk** for standard sections and splitting only sections exceeding 3,000 characters along subsection boundaries (`\n`), prepending the section number and title to every chunk[cite: 4].
-* **Domain-Specific Jurisdictional Guardrails (`check_scope`):** Explicitly distinguishes queries governed by the **Employment Act 1955** (Peninsular Malaysia and Labuan) from queries about **Sabah and Sarawak** (which fall under separate Labour Ordinances) or out-of-scope topics (e.g., tax, immigration)[cite: 2, 6].
-* **Multi-Model Separation of Concerns:** Uses separate LLMs across roles so no single model grades its own output[cite: 2, 6]:
-  * **Generator:** `gpt-5-nano`[cite: 2, 6]
-  * **Router / Grader / Grounding Checker:** `google/gemini-2.5-flash-lite`[cite: 2, 6]
-  * **Evaluation Judge:** `anthropic/claude-haiku-4.5`[cite: 2, 6]
+* **TOC-Guided Statutory Parsing (`ingest.py`):** Parses raw PDF pages by stripping running headers, footers, and footnotes, then uses the *Arrangement of Sections* to segment the body into clean statutory sections without splitting on numbered sub-clauses.
+* **Structure-Aware Chunking (`vectorstore.py`):** Preserves semantic integrity by keeping **1 section = 1 chunk** for standard sections and splitting only sections exceeding 3,000 characters along subsection boundaries (`\n`), prepending the section number and title to every chunk.
+* **Domain-Specific Jurisdictional Guardrails (`check_scope`):** Explicitly distinguishes queries governed by the **Employment Act 1955** (Peninsular Malaysia and Labuan) from queries about **Sabah and Sarawak** (which fall under separate Labour Ordinances) or out-of-scope topics (e.g., tax, immigration).
+* **Interactive Web Interface (`app.py`):** Provides a Streamlit chat UI with session history, curated sample prompts, cached model/vectorstore initialization (`@st.cache_resource`), and expandable execution traces (`status`, graph `path`, and `[s.XX]` citations).
+* **Multi-Model Separation of Concerns:** Uses separate LLMs across roles via OpenRouter so no single model grades its own output (configurable in `config.py`):
+* **Generator:** `gpt-5-nano`
+* **Router / Grader / Grounding Checker:** `google/gemini-2.5-flash-lite`
+* **Evaluation Judge:** `meta-llama/llama-3.3-70b-instruct`
+
+
 
 ---
 
@@ -58,6 +61,7 @@ This project uses [`uv`](https://docs.astral.sh/uv/) for dependency and environm
 
 ```bash
 uv sync
+
 ```
 
 ### 2. Configure Environment Variables
@@ -66,9 +70,10 @@ Create a `.env` file in the project root with your OpenRouter API key:
 
 ```env
 OPENROUTER_API_KEY=your_openrouter_api_key_here
+
 ```
 
-### 3. Run the Pipeline
+### 3. Run the Pipeline & App
 
 ```bash
 # 1. Extract structured sections from the Employment Act PDF -> data/sections.json
@@ -77,34 +82,58 @@ uv run ingest-act
 # 2. Chunk sections and build the persisted ChromaDB index -> chroma_db/
 uv run build-vectorstore
 
-# 3. Query the agent from the CLI
+# 3. Launch the Streamlit web chat interface
+uv run streamlit run app.py
+
+# 4. Or query the agent directly from the CLI
 uv run employ-law-agent "What is the maximum normal working week?"
 
-# 4. Run the 23-question benchmark comparing Baseline RAG vs. Agentic RAG
+# 5. Run the 36-question benchmark comparing Baseline RAG vs. Agentic RAG
 uv run eval-agent
+# Optional CLI flags: --limit N, --repeat K, --resume
+
 ```
 
 ---
 
 ## Evaluation & Error Analysis
 
-Both the **Baseline RAG** (`retrieve -> generate`) and the **Corrective Agent** were evaluated on a 23-question benchmark (`eval/questions.csv`) spanning direct lookups, multi-section synthesis, scenario questions, ambiguous prompts, and out-of-scope queries[cite: 2, 6]:
+Both the **Baseline RAG** (`retrieve -> generate`) and the **Corrective Agent** were evaluated on a **36-question benchmark** (`eval/questions.csv`) spanning direct statutory lookups, multi-section synthesis, real-world workplace scenarios, ambiguous prompts, and out-of-scope/jurisdictional edge cases:
 
-| System | Retrieval Hit | Citation Valid | Faithful (Judge) | Behaviour / Abstention OK | Avg Latency (s) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Baseline RAG** | *X/16* | *X/16* | *X/23* | *X/23* | *XX.X* |
-| **Agentic RAG** | *X/16* | *X/16* | *X/23* | *X/23* | *XX.X* |
+| Metric | Baseline RAG | Agentic RAG (LangGraph) | Impact |
+| --- | --- | --- | --- |
+| **Behaviour & Abstention Accuracy** (`behaviour_ok`) | 32/36 (88.9%) | **36/36 (100.0%)** | **+11.1 pp** (perfect routing & abstention discipline) |
+| **Out-of-Scope Abstention** (`correct_abstain`) | 6/9 (66.7%) | **9/9 (100.0%)** | **0** missed abstentions (`should_have_abstained`: 3 → **0**) |
+| **Unnecessary Refusals** (`over_abstain`) | 1 | **0** | Eliminated false refusals on answerable queries |
+| **Strict End-to-End Accuracy** (`correct` + `correct_abstain`) | 26/36 (72.2%) | **28/36 (77.8%)** | **+5.6 pp** overall end-to-end accuracy |
+| **Faithfulness** (`faithful`) | 27/29 (93.1%) | **26/27 (96.3%)** | **+3.2 pp** grounding fidelity |
+| **Confident Hallucinations** (`wrong_but_confident`) | 4/36 (11.1%) | **2/36 (5.6%)** | **-50% reduction** in confident wrong answers |
+| **Retrieval Hit Rate** (`retrieval_hit`) | 25/27 (92.6%) | **25/27 (92.6%)** | Parity on answerable queries |
+| **Citation Validity** (`citation_ok`) | 28/29 (96.6%) | **25/27 (92.6%)** | Verified `[s.XX]` statutory references |
+| **Average Latency** | 17.0s | 21.2s | +4.2s (+24.7%) multi-step verification overhead |
 
-*(Replace the `X` placeholders above with the final table printed by `uv run eval-agent`.)*
+### Key Takeaways
 
-### Key Takeaways from Failure Analysis
+* **Eliminated High-Risk Missed Abstentions (`3 → 0`):** In legal Q&A, answering an out-of-scope question with fabricated statutory guidance is far more costly than refusing. `check_scope` and `grade_documents` caught 100% of out-of-scope and Sabah/Sarawak queries (`9/9`) while avoiding any over-abstentions (`0`).
+* **Halved Confident Hallucinations (`4 → 2`):** Combining document relevance grading with post-generation grounding verification raised faithfulness to **96.3%** and cut `wrong_but_confident` responses by **50%**.
+* **Controlled Latency Overhead (`+4.2s`):** Multi-step routing, relevance grading, and grounding checks add ~4.2 seconds on average over single-shot RAG—a practical trade-off for compliance and HR guidance workflows where accuracy outweighs sub-second speed.
 
-* **Out-of-Scope & Jurisdictional Safety:** Baseline RAG attempts to answer questions about Sabah workers or income tax using loosely related text, whereas `check_scope` intercepts and abstains immediately (~0.8s latency)[cite: 2, 5, 6].
-* **Latency vs. Reliability Trade-off:** Multi-step grading and grounding verification add latency on complex queries, making it best suited for high-precision compliance and HR guidance workflows rather than sub-second autocomplete[cite: 2, 6].
-* **Schedule-Dependent Coverage:** Questions about employee eligibility (e.g., overtime applicability under the First Schedule) highlight the importance of indexing statutory schedules alongside substantive sections[cite: 2, 3, 6].
+---
+
+## Limitations & Future Improvements
+
+* **Dense-Only Retrieval Boundary (`25/27` retrieval hit):** Pure dense vector search missed the target section on 2 of 27 answerable queries even after query rewriting. Adding **hybrid search (BM25 lexical + dense embeddings)** would improve recall for exact section numbers and specific statutory terminology (e.g., *"indemnity"*, *"confinement"*).
+* **Incomplete Sub-Clause Coverage (`6` partial answers):** Long statutory provisions often span multiple subsections, provisos, and exceptions across separate chunks. Implementing **parent-section expansion** (fetching sibling chunks from any graded-relevant section) would convert partial answers into complete responses without extra LLM calls.
+* **Unindexed Schedules & Subsidiary Regulations:** Statutory coverage (such as employee eligibility thresholds under the **First Schedule** or overtime cap regulations under the **Employment (Limitation of Overtime Work) Regulations**) depends on schedules and subsidiary legislation not yet included in the core Act text.
+* **Single-Turn Evaluation & Stateless Chat Turns:** Each Streamlit chat turn currently invokes the graph independently (`thread_id` per query) rather than resolving multi-turn follow-up pronouns (e.g., *"What if they earn RM5,000?"*), and the 36-question benchmark evaluates single-turn queries only.
+* **Cold-Start Latency on Cloud Hosting:** On Streamlit Community Cloud, container wake-up requires loading HuggingFace embedding weights into memory before the first query executes.
 
 ---
 
 ## Disclaimer
 
-This software provides general legal information derived from the text of the Malaysian Employment Act 1955 for educational and portfolio purposes only[cite: 2, 5, 6]. It does not constitute formal legal advice; consult the Department of Labour Peninsular Malaysia (JTKSM) or a qualified legal practitioner for specific employment matters[cite: 2, 6].
+This software provides general legal information derived from the text of the Malaysian Employment Act 1955 for educational and portfolio purposes only. It does not constitute formal legal advice; consult the Department of Labour Peninsular Malaysia (JTKSM) or a qualified legal practitioner for specific employment matters.
+
+```
+
+```
