@@ -55,8 +55,8 @@ REWRITE_PROMPT = ChatPromptTemplate.from_messages([
 
 GROUNDING_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "You check an answer against its context. supported is true if EVERY factual claim in the answer "
-               "is supported by or directly entailed by the context (including applying a statutory number, range, "
-               "or tier in the context to the user's specific number, such as 3 years falling within '2 years or more "
+               "is supported by or directly entailed by the context (including applying a statutory tier or range "
+               "in the context to the user's specific number, such as 3 years falling within '2 years or more "
                "but less than 5 years'), and every citation label points to a context item that supports the claim. "
                "Accurate paraphrasing of statutory rules is allowed. Otherwise list the unsupported claims."),
     ("human", "Context:\n{context}\n\nAnswer:\n{answer}"),
@@ -64,10 +64,11 @@ GROUNDING_PROMPT = ChatPromptTemplate.from_messages([
 
 GENERATE_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "You explain the Malaysian Employment Act 1955. Answer ONLY using the context. "
-               "Structure your answer as: "
-               "(1) a direct answer to the question, followed by "
-               "(2) key statutory conditions, exceptions, provisos, time limits, or calculation rules stated in the context "
-               "(use concise bullet points if multiple conditions apply). "
+               "State statutory leave or benefit entitlements as the annual or per-period rate specified in the Act—"
+               "do not multiply annual entitlements across multiple years of service unless the question asks for a cumulative total. "
+               "Start with a direct paragraph answering the question, followed by concise bullet points for key "
+               "statutory conditions, exceptions, provisos, time limits, or calculation rules stated in the context "
+               "(do not include numbered section labels like '(1)' or '(2)'). "
                "Cite every claim with its label in square brackets, exactly as given, for example [s.60A]. "
                "Do not cite anything that is not in the context. "
                "If the context does not contain enough information, reply exactly: INSUFFICIENT_EVIDENCE. "
