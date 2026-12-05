@@ -6,7 +6,7 @@ load_dotenv()
 
 # 1. Render the page header immediately so the screen is never blank on cold start
 st.set_page_config(page_title="Employment Act 1955 AI Agent", page_icon="⚖️")
-st.title("⚖️ Employment Act 1955 Assistant")
+st.title("Employment Act 1955 Assistant")
 st.caption("Ask questions about Malaysia's Employment Act 1955. Powered by LangGraph Agentic RAG.")
 
 # 2. Cache the heavy embedding model + LangGraph agent across user messages
