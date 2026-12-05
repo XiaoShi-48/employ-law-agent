@@ -12,7 +12,7 @@ EMBEDDING_MODEL = "BAAI/bge-small-en-v1.5"
 
 GENERATOR_MODEL = "gpt-5-nano"
 CHECKER_MODEL = "google/gemini-2.5-flash-lite"
-JUDGE_MODEL = "anthropic/claude-haiku-4.5"
+JUDGE_MODEL = "meta-llama/llama-3.3-70b-instruct"
 
 TOP_K = 5
 MAX_REWRITES = 1
@@ -20,6 +20,6 @@ MAX_REGENS = 1
 INSUFFICIENT = "INSUFFICIENT_EVIDENCE"
 MAX_CHUNK_CHARS = 2000
 SOURCE_LABEL = "Employment Act 1955 (Act 265)"
-VERSION_DATE = "..."          # the version of the PDF you used
-QUESTIONS_PATH = EVAL_DIR / "questions.csv"
-RESULTS_PATH = EVAL_DIR / "results.csv"
+VERSION_DATE = "2023-08-01" 
+QUESTIONS_PATH = EVAL_DIR / "questions_v2.csv"
+RESULTS_PATH = EVAL_DIR / "results_v2.csv"

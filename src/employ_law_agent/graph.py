@@ -1,13 +1,12 @@
-import re
 from functools import lru_cache
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
+from employ_law_agent.common import format_context, get_citations, is_abstain
 from employ_law_agent.config import (
     CHECKER_MODEL,
     GENERATOR_MODEL,
-    INSUFFICIENT,
     MAX_REGENS,
     MAX_REWRITES,
 )
@@ -38,8 +37,9 @@ SCOPE_PROMPT = ChatPromptTemplate.from_messages([
 
 GRADE_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "You grade retrieved legal sections for relevance to a question. "
-               "Return the ids of the sections that contain information useful for answering it. "
-               "Return an empty list if none are useful."),
+               "Return the ids of all sections that contain or plausibly relate to the rules, conditions, "
+               "or definitions needed to answer the question. Only exclude sections that are clearly about a different topic. "
+               "Return an empty list only if none are relevant."),
     ("human", "Question: {question}\n\nSections:\n{numbered_docs}"),
 ])
 
@@ -60,22 +60,14 @@ GROUNDING_PROMPT = ChatPromptTemplate.from_messages([
 
 GENERATE_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "You explain the Malaysian Employment Act 1955. Answer ONLY using the context. "
+               "Include all relevant conditions, exceptions, limits, and calculation rules stated in the context, "
+               "not just a single headline number. "
                "Cite every claim with its label in square brackets, exactly as given, for example [s.60A]. "
                "Do not cite anything that is not in the context. "
                "If the context does not contain enough information, reply exactly: INSUFFICIENT_EVIDENCE. "
                "This is general information, not legal advice."),
     ("human", "Context:\n{context}\n\nQuestion: {question}\n{feedback}"),
 ])
-
-
-def format_context(docs: list[dict[str, str]]) -> str:
-    return "\n\n".join(f"[s.{d['section_no']}] {d['section_title']}\n{d['content']}" for d in docs)
-
-
-def get_citations(answer: str) -> list[str]:
-    matches = re.findall(r"\[s\.([0-9]+[A-Za-z]*)", answer)
-    return sorted({f"s.{m}" for m in matches})
-
 
 @lru_cache(maxsize=1)
 def _get_chains():
@@ -103,13 +95,17 @@ def check_scope(state: GraphState) -> dict:
 
 def retrieve(state: GraphState) -> dict:
     docs = retrieve_docs(state["search_query"])
-    return {"documents": docs, "path": state["path"] + ["retrieve"]}
+    return {
+        "documents": docs,
+        "retrieved": state["retrieved"] + [d["section_no"] for d in docs],
+        "path": state["path"] + ["retrieve"],
+    }
 
 
 def grade_documents(state: GraphState) -> dict:
     docs = state["documents"]
     numbered_docs = "\n\n".join(
-        f"id={i}\n[s.{d['section_no']}] {d['section_title']}\n{d['content'][:800]}"
+        f"id={i}\n[s.{d['section_no']}] {d['section_title']}\n{d['content']}"
         for i, d in enumerate(docs)
     )
     result = _get_chains()["grade"].invoke({"question": state["question"], "numbered_docs": numbered_docs})
@@ -137,7 +133,7 @@ def generate(state: GraphState) -> dict:
         "feedback": feedback_text,
     }).content.strip()
 
-    if INSUFFICIENT in answer:
+    if is_abstain(answer):
         return {
             "answer": answer,
             "status": "abstained",

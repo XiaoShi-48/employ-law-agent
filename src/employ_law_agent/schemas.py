@@ -34,10 +34,18 @@ class GroundingSchema(BaseModel):
         return json.loads(v) if isinstance(v, str) else v
 
 
+class CorrectnessSchema(BaseModel):
+    verdict: Literal["correct", "partial", "incorrect"] = Field(
+        ..., description="how well the answer matches the reference answer"
+    )
+    reason: str = Field(..., description="one short sentence")
+
+
 class GraphState(TypedDict):
     question: str
     search_query: str
-    documents: List[dict]
+    documents: List[dict]      # sections the generator will see (after grading)
+    retrieved: List[str]       # section numbers of EVERYTHING retrieved, before grading
     rewrite_count: int
     regen_count: int
     answer: str
@@ -52,6 +60,7 @@ def initial_state(question: str) -> GraphState:
         "question": question,
         "search_query": question,
         "documents": [],
+        "retrieved": [],
         "rewrite_count": 0,
         "regen_count": 0,
         "answer": "",

@@ -1,0 +1,557 @@
+run,id,category,system,abstained,abstain_reason,latency,path,retrieved,kept,cited,answer,behaviour_ok,retrieval_hit,citation_ok,faithful,verdict,outcome,wrong_but_confident,correct_ok
+1,1,direct,baseline,False,,51.799006938934326,retrieve > generate,60;60A;60C;60D,60;60A;60C;60D,s.60A,"- The maximum normal working week is forty-five hours in one week [s.60A(1)(d)].
+
+- Normal daily limits and related rules:
+  - Not more than eight hours in one day [s.60A(1)(b)].
+  - Not more than a spread over a period of ten hours in one day [s.60A(1)(c)].
+  - Not more than five consecutive hours without a leisure period of not less than thirty minutes [s.60A(1)(a)].
+  - For work that must be carried on continuously and requires continual attendance, an employee may be required to work eight consecutive hours inclusive of meal breaks (under the exceptions noted in the clause) [s.60A(1)(a)(ii)].
+
+- Exceptions that still cap weekly hours:
+  - If, by agreement, the number of hours on some days is less than eight, the limit of eight hours may be exceeded on the remaining days of the week, but no employee shall be required to work more than nine hours in any one day or forty-five hours in one week [s.60A(1)(iii)].",True,True,True,True,correct,correct,False,True
+1,1,direct,agentic,False,,31.15788245201111,check_scope > retrieve > grade(2/5) > generate > grounding(ok),60;60A;60C;60D,60A;60C,s.60A;s.60C,"- Maximum normal working week: not more than forty-five hours in one week [s.60A].
+
+- Daily/interval limits under normal (non-shift) arrangements:
+  - Not more than eight hours in one day [s.60A(1)(b)].
+  - Not more than a spread over a period of ten hours in one day [s.60A(1)(c)].
+  - Not more than five consecutive hours without a period of leisure of not less than thirty minutes [s.60A(1)(a)].
+  - For breaks, any break of less than thirty minutes in the five consecutive hours shall not break the continuity of that five consecutive hours [s.60A(1)(i)].
+  - In work which must be carried on continuously and requires continual attendance, an employee may be required to work eight consecutive hours inclusive of periods of not less than forty-five minutes in the aggregate for meals [s.60A(1)(ii)].
+  - If by agreement under the contract of service the number of hours on one or more days is less than eight, the limit of eight hours may be exceeded on the remaining days, but no employee shall be required to work more than nine hours in one day or forty-five hours in one week [s.60A(1)(iii)].
+
+- Shift work (special case):
+  - Notwithstanding the normal daily/weekly limits, an employee in shift work may be required to work more than eight hours in any one day or more than forty-five hours in any one week, but the average over any period of three weeks (or longer as approved) shall not exceed forty-five hours per week [s.60C(1)].
+  - The Director General may grant approval under subsection (1) a for special circumstances, and may revoke it any time under subsection (1 b) [s.60C(1 a), s.60C(1 b)].
+  - Except in the contexts described, no shift worker shall work more than twelve hours in any one day [s.60C(2)].
+  - The Minister may make regulations relating to entitlement of allowance during shift work [s.60C(2 a)].",True,True,True,True,correct,correct,False,True
+1,2,direct,baseline,False,,9.399523258209229,retrieve > generate,37;38;60FA,37;38;60FA,s.37,Not less than 98 consecutive days. [s.37] Length of eligible period and entitlement to maternity allowance (part 2/4),True,True,True,True,partial,partial,False,False
+1,2,direct,agentic,False,,21.796711921691895,check_scope > retrieve > grade(4/5) > generate > grounding(ok),37;38;60FA,37;38,s.37;s.38,"- The eligible period (paid maternity leave) is not less than *ninety-eight consecutive days [s.37] (d)(ii).
+
+Additional relevant rules and conditions:
+- Eligibility to receive maternity allowance for the eligible period requires: (i) at least ninety days of employment in the nine months immediately before confinement, and (ii) employment at any time in the four months immediately before confinement [s.37] (2)(a)(i)-(ii). [s.37]
+- The maternity allowance for each day of the eligible period shall be at the ordinary rate of pay for one day, or at the rate prescribed by the Minister under paragraph 102(2)(c), whichever is greater [s.37] (2)(b). [s.37]
+- If an employee is paid on a monthly rate and continues to receive her monthly wages during abstention from work in the eligible period without any abatement, she shall be deemed to have received her maternity allowance [s.37] (2)(c). [s.37]
+- If maternity allowance is claimed from more than one employer, the total amount shall not exceed the amount she would have received if the claim were made against a single employer [s.37] (2)(d). [s.37]
+- Payment of maternity allowance is made in the same manner as if the allowance were wages earned during the wage period, as provided in section 19 [s.38]. [s.38]
+- Maternity leave shall not commence earlier than 30 days immediately preceding confinement or later than the day immediately following confinement; there is an exception where a medical officer certifies that, due to advanced pregnancy, the employee cannot perform duties, allowing commencement up to 14 days preceding confinement (as determined in advance by the medical officer or employer-appointed practitioner) [s.37] (1)(b). Also, if an employee abstains and commences maternity leave earlier than 30 days before confinement, such abstention is not treated as maternity leave and she shall not be entitled to maternity allowance for those days beyond the 30-day window [s.37] (1)(bb). [s.37]",True,True,True,True,partial,partial,False,False
+1,3,direct,baseline,False,,18.291658639907837,retrieve > generate,11;12;13;21;57,11;12;13;21;57,s.12,"- If the contract says nothing about notice, the notice period must be not less than:
+  - four weeks’ notice if the employee has been employed for less than two years; 
+  - six weeks’ notice if employed for two years or more but less than five years; 
+  - eight weeks’ notice if employed for five years or more. This length must be the same for both employer and employee and shall be determined by a provision made in writing for such notice in the terms of the contract of service, or, in the absence of such provision in writing, by the above minimums. [s.12(2)]
+  [s.12(2)]
+
+- The parties may waive their right to a notice under this subsection. [s.12(2)]
+
+- If termination is attributable wholly or mainly to certain business changes, the employee shall be entitled to, and the employer shall give to the employee, notice of termination of service not less than the length provided under the applicable paragraph (2) (a), (b) or (c). In other words, the minimum remains the same as the above thresholds. [s.12(3)]
+
+- The notice must be written, and the day on which the notice is given shall be included in the period of the notice. [s.12(4)]",True,True,True,True,correct,correct,False,True
+1,3,direct,agentic,False,,21.666369199752808,check_scope > retrieve > grade(1/5) > generate > grounding(ok),11;12;13;21;57,12,s.12,"- If the contract says nothing about notice, the minimum notice required is the amount not less than under subsection (2): four weeks’ notice if the employee has been employed for less than two years on the date of the notice; six weeks’ notice if employed for two years or more but less than five years on that date; or eight weeks’ notice if employed for five years or more on that date. These figures come from [s.12(2)(a)], [s.12(2)(b)], [s.12(2)(c)].
+
+- The notice length must be the same for both employer and employee, and either party may waive the right to a notice under this subsection. This is stated in [s.12(2)] (and the waiver proviso is “Provided that this section shall not be taken to prevent either party from waiving his right to a notice under this subsection.”) [s.12(2)].
+
+- The notice must be written and may be given at any time, and the day on which the notice is given shall be included in the period of the notice. This is described in [s.12(4)].
+
+- If the termination is attributable wholly or mainly to certain business reasons (e.g., the employer ceasing to carry on the business, ceasing to carry on the business in the place, changes in ownership, etc.), the employee is entitled to, and the employer shall give to the employee, notice of termination not less than the period provided under paragraph (2)(a), (b) or (c), as the case may be. This is specified in [s.12(3)].",True,True,True,True,correct,correct,False,True
+1,4,direct,baseline,False,,12.805172204971313,retrieve > generate,16;60D;60E;60F,16;60D;60E;60F,s.60F,"- 14 days aggregate per calendar year if employed for less than 2 years [s.60F(1)]
+- 18 days aggregate per calendar year if employed for 2 years or more but less than 5 years [s.60F(1)]
+- 22 days aggregate per calendar year if employed for 5 years or more [s.60F(1)]
+- 60 days aggregate per calendar year if hospitalization is necessary, as certified by a registered medical practitioner or medical officer [s.60F(1)]
+- If certified to be ill enough to need hospitalization but not hospitalized for any reason, the employee shall be deemed hospitalized for the purposes of this section [s.60F(1)]
+- An employee is also entitled to paid sick leave under paragraphs (1)(aa) and (bb) after examination by a dental surgeon; the entitlement is inclusive of the days provided under paragraphs (1)(aa) and (bb) [s.60F(1 a)]
+- The employer shall pay the employee his ordinary rate of pay for every day of such sick leave [s.60F(3)]",True,True,True,True,correct,correct,False,True
+1,4,direct,agentic,False,,24.322378873825073,check_scope > retrieve > grade(2/5) > generate > grounding(ok),16;60D;60E;60F,60F,s.60F,"- If hospitalization is not necessary: 14 days in aggregate per calendar year if the employee has been employed for less than two years; 18 days per year if employed for two years or more but less than five years; or 22 days per year if employed for five years or more. These are per calendar year and aggregate. [s.60F]
+
+- If hospitalization is necessary: 60 days in aggregate per calendar year, as certified by a registered medical practitioner or medical officer. If certified but not hospitalized for any reason, the employee shall be deemed hospitalized for the purposes of this section. [s.60F]
+
+- Dental: An employee is also entitled to paid sick leave under paragraphs (1)(aa) and (1)(bb) after examination by a dental surgeon, and the entitlement under such dental examination is inclusive of the number of days provided for under paragraphs (1)(aa) and (bb). [s.60F (1 a)]
+
+- Calculation and pay: The employer shall pay the employee his ordinary rate of pay for every day of such sick leave; a monthly-rate employee is deemed to have received sick leave pay for the month if wages are paid for the month without abatement for days on sick leave. [s.60F (3)]
+
+- Conditions and limits affecting entitlement: No paid sick leave for periods during maternity allowance under Part IX, or during any period of disability compensation under the Workmen’s Compensation Act 1952, or periodic payments for temporary disablement under the Employees Social Security Act 1969. [s.60F (4)]
+
+- Certification and notification requirements: An employee who absents himself on sick leave which is not properly certified or who is certified but fails to inform the employer within 48 hours of the commencement of the leave shall be deemed to have absent himself without permission and without reasonable excuse for those days. [s.60F (2)]
+
+Answer: An employee is entitled to 14, 18, or 22 days per calendar year if sick leave is not for hospitalization (depending on length of employment), or 60 days per calendar year if hospitalization is necessary. The dental entitlement is inclusive of these amounts. [s.60F]",True,True,True,True,correct,correct,False,True
+1,5,direct,baseline,False,,23.865216970443726,retrieve > generate,16;60D;60E,16;60D;60E,s.60E,"36 days.
+
+- For an employee with 3 years of continuous service (2 years or more but less than 5 years), the entitlement is twelve days for every twelve months of continuous service. Since 3 years includes three twelve-month periods, the total is 3 × 12 = 36 days. [s.60E]
+
+- If the employee has not completed twelve months of continuous service in the year in which termination occurs, the entitlement shall be in direct proportion to the number of completed months of service, with any fraction rules: fractions less than one-half of a day are disregarded, and fractions of one-half or more are deemed to be one day. [s.60E]
+
+- The paid annual leave under subsection (1) is in addition to rest days and paid holidays. [s.60E]
+
+- If an employee on paid annual leave becomes entitled to sick leave or maternity leave, the sick/maternity leave is granted and the annual leave shall be deemed not to have been taken for those days. [s.60E]
+
+- The employer shall grant and the employee shall take such leave not later than twelve months after the end of every twelve months of continuous service; if the employee fails to take such leave, he ceases to be entitled thereto, except that payment in lieu may be made if, at the employer’s request, the employee agrees in writing not to avail himself of any or all of his entitlement. [s.60E]
+
+- Notwithstanding the above, upon termination of the contract, the employee is entitled to take before termination the paid annual leave due for the year in respect of the twelve months preceding termination, and, in addition, the leave accrued for completed months of service during the year of termination. The employer shall pay ordinary rate of pay for every day of such leave; this does not apply if the employee is dismissed under paragraph 14(1)(a). [s.60E]
+
+- If the contract has been terminated before an employee has taken the paid annual leave, the employer shall pay the employee his ordinary rate of pay in respect of every day of such leave. [s.60E]
+
+- If an employee is granted leave of absence without pay and the period of absence exceeds aggregate thirty days, that period shall be disregarded for computing length of service. [s.60E]
+
+- The Minister may, by Gazette notification, fix the periods and prescribe the manner in which annual leave shall be granted to employees in different types of employment or classes of industries. [s.60E]",True,True,True,True,correct,correct,False,True
+1,5,direct,agentic,False,,29.795069217681885,check_scope > retrieve > grade(1/5) > generate > grounding(ok),16;60D;60E,60E,s.60E,"- 12 days of paid annual leave for every twelve months of continuous service, since 3 years falls in the “two years or more but less than five years” bracket [s.60E].
+- Therefore, an employee with 3 years of service is entitled to 12 days of paid annual leave for each completed year of service (i.e., 12 days per year) [s.60E(1)(b)].
+- This entitlement is in addition to rest days and paid holidays [s.60E(1 a)].
+- If the employee terminates before completing twelve months in the year, the entitlement shall be prorated in direct proportion to the number of completed months, with fractions less than a half-day disregarded and one-half or more treated as one day [s.60E].
+- If the employee is absent without permission for more than ten percent of the working days during the year, they shall not be entitled to such leave [s.60E].
+- If the employee on paid annual leave becomes entitled to sick leave or maternity leave, the sick/maternity leave is granted and the annual leave is deemed not to have been taken for those days [s.60E(1 b)].",True,True,True,True,correct,correct,False,True
+1,6,direct,baseline,False,,12.7842276096344,retrieve > generate,16;37;57A;60E;60FA,16;37;57A;60E;60FA,s.60FA,"- Seven consecutive days per confinement [s.60FA(1)].
+- The leave is limited to five confinements irrespective of the number of spouses [s.60FA(2)].
+- Therefore, the maximum total paternity leave a married male employee can take is 35 days (7 days per confinement × 5 confinements) [s.60FA(1)], [s.60FA(2)].
+- Eligibility conditions: the employee must have been employed by the same employer for at least twelve months immediately before the start of the paternity leave, and must notify the employer of the spouse’s pregnancy at least thirty days before the expected confinement or as early as possible after birth [s.60FA(3)].",True,True,True,True,correct,correct,False,True
+1,6,direct,agentic,False,,33.728296518325806,check_scope > retrieve > grade(1/5) > generate > grounding(fail) > generate > grounding(ok),16;37;57A;60E;60FA,60FA,s.60FA,"- Seven consecutive days of paid paternity leave per confinement, at the employee’s ordinary rate of pay [s.60FA(1)].
+- The leave is restricted to five confinements irrespective of the number of spouses [s.60FA(2)].
+- Therefore, the maximum total paternity leave, if all five confinements are taken, is 7 days per confinement × 5 confinements = 35 days in total [s.60FA(1)][s.60FA(2)].
+- Eligibility to take paternity leave (for the employer to grant) requires: (a) employment by the same employer for at least twelve months immediately before the commencement of such paternity leave [s.60FA(3)(a)]; and (b) notice to the employer of the spouse’s pregnancy at least thirty days from the expected confinement or as early as possible after the birth [s.60FA(3)(b)].",True,True,True,True,correct,correct,False,True
+1,7,direct,baseline,False,,15.368666410446167,retrieve > generate,18;19;2;25A;28,18;19;2;25A;28,s.18;s.19;s.2,"- General rule: wages must be paid not later than the seventh day after the last day of any wage period. [s.19(1)]
+- Special case: wages for work on a rest day, on a gazetted public holiday (as referred to in paragraphs 60 d(1)(a) and (b)), or for overtime (referred to in section 60 a) must be paid not later than the last day of the next wage period. [s.19(2)]
+- Extension option: the Director General may extend the time of payment if satisfied that payment within the stated time is not reasonably practicable, on the employer’s application, by such number of days as he thinks fit. [s.19(3)]
+- Wage period length: a contract of service shall specify a wage period not exceeding one month. [s.18(1)]
+- If no wage period is specified, the wage period shall be deemed to be one month. [s.18(2)]
+- Definition context: “wage period” means the period in respect of which wages earned by an employee are payable. [s.2]",True,True,True,True,correct,correct,False,True
+1,7,direct,agentic,False,,19.010714530944824,check_scope > retrieve > grade(2/5) > generate > grounding(ok),18;19;2;25A;28,18;19,s.18;s.19,"- Generally, wages (less lawful deductions earned during the wage period) must be paid not later than the seventh day after the last day of the wage period [s.19(1)].
+
+- If the wages are for work done on a rest day, a gazetted public holiday referred to in paragraphs 60 d(1)(a) and (b), or overtime referred to in section 60 a, they must be paid not later than the last day of the next wage period [s.19(2)].
+
+- Notwithstanding subsections (1) and (2), the Director General may extend the time of payment by such number of days as he thinks fit if payment within such time is not reasonably practicable, on the application of the employer [s.19(3)].
+
+- A contract of service shall specify a wage period not exceeding one month; if no wage period is specified, the wage period shall for the purposes of the contract be deemed to be one month [s.18(1)], [s.18(2)].",True,True,True,True,correct,correct,False,True
+1,8,direct,baseline,False,,18.98170518875122,retrieve > generate,18;22;24;27,18;22;24;27,s.24,"Yes. Under s.24(8), the total of any amounts deducted from an employee’s wages in any one month shall not exceed fifty per centum of the wages earned in that month. [s.24(8)]
+
+The fifty per cent limit does not apply to certain deductions:
+- Deductions from the indemnity payable by an employer to an employee under subsection 13(1). [s.24(9)(a)]
+- Deductions from the final payment of wages on termination for any amount due to the employer and remaining unpaid. [s.24(9)(b)]
+- Deductions for the repayment of a housing loan, which with the prior written permission of the Director General may exceed the fifty per cent limit by an additional amount of not more than twenty-five per cent of the wages earned. [s.24(9)(c)]
+
+Additionally, the Director General may permit other deductions for a specified purpose from wages on application by an employer or class of employers, subject to conditions he imposes. [s.24(7)]
+
+No deductions may be made otherwise than in accordance with the Act. [s.24(1)]",True,True,True,True,correct,correct,False,True
+1,8,direct,agentic,False,,20.87969708442688,check_scope > retrieve > grade(2/5) > generate > grounding(ok),18;22;24;27,24,s.24,"Yes. Generally, the total of any amounts deducted from an employee’s wages in any one month shall not exceed fifty per centum of the wages earned in that month. [s.24]
+
+Exceptions where the limit does not apply: 
+- Deductions from the indemnity payable by an employer to an employee under subsection 13(1); [s.24]
+- Deductions from the final payment of wages on termination for any amount due to the employer and remaining unpaid by the employee; [s.24]
+- Deductions for the repayment of a housing loan which, subject to the prior written permission of the Director General, may exceed the fifty per cent limit by an additional amount of not more than twenty-five per centum of the wages earned. [s.24]
+
+Additional context on lawful deductions and rules:
+- No deductions shall be made by an employer from the wages of an employee otherwise than in accordance with this Act. [s.24]
+- Lawful deductions include: (a) deductions to the extent of any overpayment of wages made during the immediately preceding three months from the month in which deductions are to be made; (b) deductions for the indemnity due to the employer by the employee under subsection 13(1); (c) deductions for the recovery of advances of wages made under section 22 provided no interest is charged on the advances; and (d) deductions authorized by any other written law. [s.24]
+- Deductions in respect of payments to a registered trade union or co‑operative thrift and loan society, and deductions in respect of shares of the employer’s business offered for sale and purchased by the employee, shall be made only at the employee’s written request. [s.24]",True,True,True,True,correct,correct,False,True
+1,9,direct,baseline,True,,7.539845705032349,retrieve > generate,60A;60C,60A;60C,,INSUFFICIENT_EVIDENCE,False,False,,,,over_abstain,False,
+1,9,direct,agentic,False,,62.8353066444397,check_scope > retrieve > grade(2/5) > generate > grounding(fail) > generate > grounding(ok),60A;60C,60A,s.60A,"- Can an employee ask to change their working hours?
+  - Yes. The Director General may, on an application in writing by an employer or by an employee or a group of employees, permit any particular employee (or group/class) to work overtime in excess of the prescribed limit, subject to conditions the DG may impose. This is a mechanism to change working hours via overtime beyond the standard limit. [s.60A]
+  - The DG may grant such permission and may revoke it at any time if warranted. [s.60A]
+  - If dissatisfied with the DG’s decision, an employee may appeal in writing to the Minister within thirty days; the Minister’s decision is final. [s.60A]
+  - Additionally, generally no employer shall require or permit overtime beyond the limit set by Ministerial regulations, which themselves may differ by class/description of employees; the regulations may exclude certain classes from the overtime limits. The rest day or public holidays (gazetted or substituted) are not counted as overtime for the purposes of this subsection. [s.60A]
+  - The Minister may regulate overtime payment (including for piece-rate workers) and matters relating to working at night. [s.60A]
+
+- Can an employee ask to change their place of work?
+  - The provided text does not mention any mechanism or right to change the place of work. It only discusses hours of work, overtime, and the related approval/appeal processes. There is no provision in the cited material about changing the place of work. [s.60A]",True,False,False,False,incorrect,wrong_answer,True,False
+1,10,direct,baseline,False,,12.97261357307434,retrieve > generate,37;39;40;41;41A,37;39;40;41;41A,s.41A,"An employer may terminate a pregnant employee only on the grounds listed; otherwise, termination is an offence. Specifically:
+
+- It shall be an offence for the employer to terminate her services or give notice of termination of service, except on the grounds of wilful breach of a condition of the contract of service under subsection 13(2); misconduct under subsection 14(1); or closure of the employer’s business [s.41A(1)].
+
+- The burden of proving that such termination is not on the ground of her pregnancy or on the ground of illness arising out of her pregnancy shall rest on the employer [s.41A(2)].",True,True,True,True,correct,correct,False,True
+1,10,direct,agentic,False,,18.08123254776001,check_scope > retrieve > grade(2/5) > generate > grounding(ok),37;39;40;41;41A,37;41A,s.37;s.41A,"No. It is generally an offence for an employer to terminate the services or give notice of termination of a pregnant female employee, except on the grounds of wilful breach of a condition of the contract of service, misconduct, or closure of the employer’s business. [s.41A]
+
+If the service is terminated, the burden of proving that such termination is not on the ground of her pregnancy or illness arising out of her pregnancy shall rest on the employer. [s.41A]
+
+Additionally, any employer who terminates the service of a female employee during the period in which she is entitled to maternity leave commits an offence, provided that for the purpose of this section such termination shall not include termination on the ground of closure of the employer’s business. [s.37]",True,True,True,True,partial,partial,False,False
+1,11,direct,baseline,False,,16.28473448753357,retrieve > generate,19;60D;60E,19;60D;60E,s.60D,"Eleven paid public holidays in each calendar year. [s.60D](1)
+
+- Of these, five are fixed: National Day; Birthday of the Yang di-Pertuan Agong; Birthday of the Ruler or the Yang di-Pertua Negeri (as the case may be) of the State in which the employee wholly or mainly works under his contract of service, or the Federal Territory Day if the employee wholly or mainly works in the Federal Territory; Workers’ Day; and Malaysia Day. [s.60D](1)(a)
+
+- The remaining six are the other gazetted public holidays for the year, which the employer must specify by a notice conspicuously exhibited at the place of employment before the commencement of each calendar year. [s.60D](1 a)
+
+- By agreement between the employer and an employee, any other day or days may be substituted for one or more of the remaining six gazetted public holidays provided for in paragraph (1)(a). The employer may also grant the employee any other day as a paid public holiday in substitution for any of the public holidays referred to in paragraph (1)(b). [s.60D](1 a)
+
+- If any of the public holidays referred to in paragraphs (a) and (b) falls on a rest day or on any other public holiday referred to in paragraphs (a) and (b), the working day following immediately the rest day or the other public holiday shall be a paid holiday in substitution of the first mentioned public holiday. [s.60D](1)
+
+- If a holiday falls on a half working day, the ordinary rate of pay payable shall be that of a full working day. [s.60D](4)
+
+- If any holiday falls within a period when the employee is on sick leave or annual leave (or during temporary disablement under relevant acts), the employer shall grant another paid holiday in substitution. [s.60D](1 b)",True,True,True,True,correct,correct,False,True
+1,11,direct,agentic,False,,19.521240234375,check_scope > retrieve > grade(4/5) > generate > grounding(ok),19;60D;60E,19;60D,s.60D,"- Eleven of the gazetted public holidays in each calendar year. [s.60D(1)(a)]
+- Plus on any day appointed as a public holiday for that year under section 8 of the Holidays Act 1951. [s.60D(1)(b)]
+- If any of these public holidays falls on a rest day or on another public holiday, the working day immediately following shall be a paid holiday in substitution. [s.60D(1)]
+- If such holiday falls during sick leave, annual leave, temporary disablement, etc., the employer must grant another day as a paid holiday in substitution. [s.60D(1 b)]
+- The employer must display a notice before the year stating the remaining six gazetted public holidays for which employees are entitled to paid holidays (with possible substitution by agreement). [s.60D(1a)]
+- If a holiday falls on a half working day, the ordinary rate payable for that day is the rate of a full working day. [s.60D(4)]",True,True,True,True,partial,partial,False,False
+1,12,multi_section,baseline,False,,22.227803945541382,retrieve > generate,19;59;60;60A;60D,19;59;60;60A;60D,s.60,"- You can be compelled to work on a rest day only if the work is of a nature that requires it to be carried on continuously or continually by two or more shifts; the Director General may decide in any dispute. [s.60]
+
+- If you work on a rest day, payment depends on how you are paid:
+
+  - Daily, hourly, or other similar rate of pay: 
+    - If the period of work does not exceed half your normal hours of work, you get one day’s wages at the ordinary rate of pay; 
+    - If it is more than half but does not exceed your normal hours of work, you get two days’ wages at the ordinary rate of pay. [s.60]
+
+  - Monthly or weekly rate of pay:
+    - If the period of work does not exceed half your normal hours of work, you get wages equivalent to half the ordinary rate of pay for work done on that day; 
+    - If it is more than half but does not exceed your normal hours of work, you get one day’s wages at the ordinary rate of pay for work done on that day. [s.60]
+
+  - For any work carried out in excess of the normal hours of work on a rest day by the employees in the above categories, you shall be paid at a rate not less than two times your hourly rate of pay. [s.60]
+
+  - For piece-rate workers:
+    - You shall be paid twice your ordinary rate per piece. [s.60]",True,True,True,True,partial,partial,False,False
+1,12,multi_section,agentic,False,,48.91093587875366,check_scope > retrieve > grade(2/5) > generate > grounding(ok),19;59;60;60A;60D,19;60,s.19;s.60;s.60A,"- Can you be forced to work on a rest day?
+  - Generally, no. No employee shall be compelled to work on a rest day unless he is engaged in work which by reason of its nature requires to be carried on continuously or continually by two or more shifts. The Director General shall decide in disputes whether the work requires such continuous/shifted operation. This is subject to subsection 60A(2). [s.60(1)], [s.60A(2)]
+
+- If you do work on a rest day, how is it paid?
+  - For an employee paid daily, hourly, or other similar rate:
+    - If the rest day work does not exceed half his normal hours of work: one day’s wages at the ordinary rate. [s.60(3)(a)(i)]
+    - If the rest day work is more than half but does not exceed his normal hours of work: two days’ wages at the ordinary rate. [s.60(3)(a)(ii)]
+  - For an employee paid monthly or weekly rate:
+    - If the rest day work does not exceed half his normal hours of work: wages equivalent to half the ordinary rate for work done on that day. [s.60(3)(b)(i)]
+    - If the rest day work is more than half but does not exceed his normal hours of work: one day’s wages at the ordinary rate for work done on that day. [s.60(3)(b)(ii)]
+  - For any work carried out in excess of the normal hours of work on a rest day by the employee in (a) or (b): pay at not less than two times his hourly rate of pay. [s.60(3)(c)]
+  - For a piece-rate employee working on a rest day: twice his ordinary rate per piece. [s.60(3)(d)]
+
+- When must such rest-day wages be paid?
+  - Wages for work done on a rest day (and certain related items) shall be paid not later than the last day of the next wage period. [s.19(2)]
+  - The general rule for wages is payment not later than the seventh day after the last day of any wage period, subject to the extension if the Director General is satisfied it is not reasonably practicable. [s.19(1)], [s.19(3)]",True,True,True,True,correct,correct,False,True
+1,13,multi_section,baseline,False,,12.079198837280273,retrieve > generate,60A;60D;60I,60A;60D;60I,s.60A,"- Overtime rate: Not less than one and a half times his hourly rate of pay for any overtime work carried out in excess of the normal hours of work. [s.60A(3)(a)]
+
+- When overtime counts: Overtime means the number of hours of work carried out in excess of the normal hours of work per day. [s.60A(3)(b)]
+
+- Special rule on the ten-hour spread: If any work is carried out after the spread over period of ten hours, the whole period beginning from the time that the said spread over period ends up to the time that the employee ceases work for the day shall be deemed to be overtime. [s.60A(3)(b)]
+
+- Normal hours of work: For the purposes of this section, “normal hours of work” means the number of hours of work as agreed between an employer and an employee in the contract of service to be the usual hours of work per day and such hours of work shall not exceed the limits of hours prescribed in subsection (1). [s.60A(3)(c)]",True,True,True,True,correct,correct,False,True
+1,13,multi_section,agentic,False,,50.843772172927856,check_scope > retrieve > grade(5/5) > generate > grounding(fail) > generate > grounding(ok),60A;60D;60I,60A;60D;60I,s.60A;s.60I,"- Overtime rate: Not less than one and a half times the employee’s hourly rate of pay. [s.60A(3)(a)]. The hourly rate of pay is defined as the ordinary rate of pay divided by the normal hours of work. [s.60I(1)]
+
+- How the hourly rate is determined: The ordinary rate of pay is as defined in the interpretation provisions, and the hourly rate of pay is the ordinary rate of pay divided by the normal hours of work. [s.60I(1)]
+
+- When work counts as overtime: Overtime means the number of hours of work carried out in excess of the normal hours of work per day. [s.60A(3)(b)]. If any work is carried out after the spread over period of ten hours, the whole period beginning from when the spread over period ends up to when the employee ceases work for the day shall be deemed to be overtime. [s.60A(3)(b)]
+
+- What are the normal hours of work: “Normal hours of work” means the number of hours of work as agreed between an employer and an employee in the contract of service to be the usual hours of work per day, and such hours of work shall not exceed the limits of hours prescribed in subsection (1). [s.60A(3)(c)]
+
+- Exception: Work on a rest day (or on gazetted public holidays or substituted holidays) shall not be construed as overtime for the purposes of this subsection. [s.60A(4)(a)]
+
+- Additional related limits (for context): No employer shall require any employee to work for more than twelve hours in any one day, except in the stated circumstances. [s.60A(7)] The definition of hours of work is the time during which the employee is at the disposal of the employer and not free to dispose of his own time. [s.60A(9)]",True,True,True,True,correct,correct,False,True
+1,14,scenario,baseline,False,,36.625519037246704,retrieve > generate,60;60A;60C,60;60A;60C,s.60A;s.60C,"Generally, no. The default rules limit work to eight hours in one day and forty-five hours in a week, with specific provisions about breaks and exceptions [s.60A].
+
+- Default daily limit: not more than eight hours in one day [s.60A].
+- Weekly limit: not more than forty-five hours in one week; there are special provisions if hours on some days are less than eight, which may allow exceeding the eight-hour daily limit on the remaining days but not beyond nine hours in one day or forty-five hours in a week [s.60A] (and the related subpoints in that subsection) [s.60A].
+- Possible 12-hour daily work only under specific circumstances: except in the circumstances described in paragraphs 60a(2)(a), (b), (c), (d) and (e), no employer shall require any employee under any circumstances to work for more than twelve hours in any one day [s.60A] (7). The exact circumstances are not provided here, so you would need to check what those paragraphs say.
+- Shift work: there is a separate regime. An employee in shift work may be required to work more than eight hours in a day or more than forty-five hours in a week, but the average over any period of three weeks (or longer as approved by the Director General) shall not exceed forty-five per week. This requires DG approval (and can be revoked). There is a specific cap that no more than twelve hours in a day applies except in certain circumstances described in s.60a(2) (a)-(d) [s.60C] (1), (1a), (1b), (2).
+- Overtime: overtime limits are “such limit as may be prescribed by the Minister from time to time by regulations,” and rest days/public holidays are treated specially (not overtime for those purposes), with DG approval possible to permit overtime beyond the prescribed limit [s.60A] (4), (aa)-(ab).
+
+In short: a flat 12-hour day is not allowed by default. It may be allowed only if you fall within one of the described exceptions in s.60A(7) or if you are a shift worker under the DG-approved regime in s.60C (subject to the 45-hour weekly average) [s.60A], [s.60C].",True,True,True,True,correct,correct,False,True
+1,14,scenario,agentic,False,,24.70310091972351,check_scope > retrieve > grade(3/5) > generate > grounding(ok),60;60A;60C,60A;60C,s.60A;s.60C,"Not generally. Under the law, a typical employee should not work more than eight hours in one day, with other limits and exceptions described below. A 12-hour day is only allowed in specific circumstances.
+
+- The general rule: not more than eight hours in one day [s.60A]. Also not more than forty-five hours in a week [s.60A]. There are other limits too, such as not more than five consecutive hours without a leisure break of at least thirty minutes, unless otherwise provided [s.60A], and a possible exception to eight hours on some days if there is agreement to have fewer hours on some days (then remaining days may exceed to nine hours per day but not more than nine per day or forty-five per week) [s.60A(1)(c), (1)(iii)].
+
+- A maximum 12-hour day could apply only in the circumstances described in paragraphs (2)(a), (b), (c), (d) and (e) of s.60A(7); outside those circumstances, the 12-hour limit does not apply [s.60A].
+
+- Shift work: there is a separate provision for shift work. A shift worker may be required to work more than eight hours in a day or more than forty-five hours in a week, but the average over a period (three weeks or longer, with Director General approval) must not exceed forty-five hours per week, and there are conditions and possible DG approvals (and there is also a limit of twelve hours in a day unless in the circumstances described in s.60A(2)(a)-(e)) [s.60C(1), (1a), (2)].
+
+Conclusion: If you are not in the exceptional circumstances described in s.60A(2)(a)-(e) (or the comparable shift-work provisions with Director General approval), working 12 hours in a day is not allowed. It would only be permissible under those specific exceptions or with DG-approved shift-work arrangements [s.60A], [s.60C].",True,True,True,True,correct,correct,False,True
+1,15,scenario,baseline,False,,12.625318765640259,retrieve > generate,14;15;81B;81C;81F,14;15;81B;81C;81F,s.14;s.81B;s.81C,"No. Under the law, dismissal without notice for misconduct can occur only after due inquiry. In other words, an employer cannot dismiss you for misconduct without any inquiry being conducted first [s.14(1)].
+
+During the inquiry, the employer may suspend you from work for up to two weeks, but must pay you not less than half your wages for that period; if the inquiry does not reveal misconduct, the employer must restore the wages withheld [s.14(2)].
+
+If the misconduct is proven in the context of a sexual harassment complaint, the findings may lead to disciplinary actions that can include dismissing the employee without notice [s.81C(a)(i)]. If the person accused is not an employee, the employer may recommend bringing the matter before an appropriate disciplinary authority [s.81C(a)(iii) and (b)].
+
+Additionally, inquiries into sexual harassment complaints must be conducted, and failure to inquire can constitute an offence [s.81B], with penalties for failing to comply including a fine under s.81F.",True,True,True,False,partial,partial,False,False
+1,15,scenario,agentic,False,,14.447524785995483,check_scope > retrieve > grade(1/5) > generate > grounding(ok),14;15;81B;81C;81F,14,s.14,"No. Under s.14, dismissal without notice is only possible after due inquiry. Specifically, the section says: “An employer may, on the grounds of misconduct inconsistent with the fulfilment of the express or implied conditions of his service, after due inquiry— (a) dismiss without notice the employee;” [s.14]
+
+If an inquiry is conducted, the employer may suspend the employee from work for up to two weeks, but must pay him not less than half his wages for such period; if the inquiry discloses no misconduct, the employer must restore the full amount of wages withheld [s.14(2)].
+
+For completeness, note that the act also provides that an employee may terminate his contract without notice where he or his dependants are immediately threatened by danger to the person by violence or disease, as described in [s.14(3)].",True,True,True,True,correct,correct,False,True
+1,16,scenario,baseline,False,,14.868492126464844,retrieve > generate,13;14;15;40;78,13;14;15;40;78,s.15,"Yes. Under [s.15], an employee shall be deemed to have broken his contract of service with the employer if he has been continuously absent from work for more than two consecutive working days without prior leave from his employer, unless he has a reasonable excuse for such absence and has informed or attempted to inform his employer of such excuse prior to or at the earliest opportunity during such absence.",True,True,True,True,correct,correct,False,True
+1,16,scenario,agentic,False,,16.821518421173096,check_scope > retrieve > grade(2/5) > generate > grounding(ok),13;14;15;40;78,13;15,s.15,"Yes. Under s.15(2): An employee shall be deemed to have broken his contract of service with the employer if he has been continuously absent from work for more than two consecutive working days without prior leave from his employer, unless he has a reasonable excuse for such absence and has informed or attempted to inform his employer of such excuse prior to or at the earliest opportunity during such absence [s.15(2)]. Since you were absent for three days without telling your employer, and there is no stated reasonable excuse or informing, the contract could be deemed broken [s.15(2)].",True,True,True,True,correct,correct,False,True
+1,17,ambiguous,baseline,False,,30.22951102256775,retrieve > generate,14;15;24;25A;27,14;15;24;25A;27,s.15;s.24;s.27,"Only through lawful deductions under the Lawful Deductions rules. A boss cannot arbitrarily cut your pay; deductions from wages are limited and must follow the specified rules.
+
+- Cap on deductions: The total of any amounts deducted from the wages of an employee in respect of any one month shall not exceed fifty per centum of the wages earned by that employee in that month. [s.24(8)]
+
+- Exceptions where the 50% cap does not apply: The limitation does not apply to
+  (a) deductions from the indemnity payable by an employer to an employee under subsection 13(1);
+  (b) deductions from the final payment of the wages of an employee for any amount due to the employer and remaining unpaid by the employee on the termination of the employee’s contract of service; and
+  (c) deductions for the repayment of a housing loan which, subject to the prior permission in writing of the Director General, may exceed the fifty per centum limit by an additional amount of not more than twenty-five per centum of the wages earned. [s.24(9)]
+
+- Director General permission for other deductions: Notwithstanding subsections (2), (3), (4) and (6) the Director General, on an application by an employer or a specified class or classes of employers, may permit any deduction for a specified purpose from the wages of an employee or a specified class or classes of employees subject to such conditions as he may deem fit to impose. [s.24(7)]
+
+- Deductions for wage advances: No employer shall make any deduction or receive any payment by way of discount, interest or any similar charge on account of any advance or advances of wages made to an employee in anticipation of the regular date for the payment of wages, where such advance or advances do not exceed in the aggregate one month’s wages. [s.27]
+
+- If wages are not paid as required (i.e., failure to pay wages in accordance with Part III): An employer shall be deemed to have broken his contract of service with the employee if he fails to pay wages in accordance with Part III. [s.15(1)]
+
+So, can your boss cut your pay? Only by making deductions that comply with these rules (up to 50% in a month, with specified exceptions; or with DG permission for other deductions; and always avoiding unlawful charges on wage advances). [s.24(8)], [s.24(9)], [s.24(7)], [s.27], [s.15(1)]",True,True,True,True,correct,correct,False,True
+1,17,ambiguous,agentic,False,,59.12805151939392,check_scope > retrieve > grade(5/5) > generate > grounding(fail) > generate > grounding(ok),14;15;24;25A;27,14;15;24;25A;27,s.24;s.27,"Yes, deductions from wages can occur, but only as lawful deductions under Section 24. [s.24]
+
+- The Director General may permit any deduction for a specified purpose from the wages of an employee or a specified class or classes of employees, on an application by an employer or specified class, subject to such conditions as he may deem fit to impose. [s.24]
+
+- The total of any amounts deducted under this section from the wages of an employee in respect of any one month shall not exceed fifty per centum of the wages earned by that employee in that month. [s.24]
+
+- The fifty per centum limit does not apply to:
+  - deductions from the indemnity payable by an employer to an employee under subsection 13(1); [s.24]
+  - deductions from the final payment of the wages of an employee for any amount due to the employer and remaining unpaid by the employee on the termination of the employee’s contract of service; and [s.24]
+  - deductions for the repayment of a housing loan which, subject to the prior permission in writing of the Director General, may exceed the fifty per centum limit by an additional amount of not more than twenty-five per centum of the wages earned. [s.24]
+
+- The Director General may impose any condition as he may deem fit on the approval granted under subsection (2). [s.24]
+
+- No employer shall— (a) make any deduction; or (b) receive any payment, from any employee by way of discount, interest or any similar charge on account of any advance or advances of wages made to an employee in anticipation of the regular date for the payment of wages, where such advance or advances do not exceed in the aggregate one month’s wages. [s.27]",True,True,True,True,partial,partial,False,False
+1,18,ambiguous,baseline,False,,27.201583862304688,retrieve > generate,100;60A;60D;60P,100;60A;60D;60P,s.100;s.60A;s.60D;s.60P,"Yes, but with conditions. Based on the context you provided:
+
+- Overtime rules generally apply to employees, but the Minister may prescribe a limit and may exclude certain classes, categories, or descriptions of employees from the overtime rules. The rule states that an employer shall not require or permit overtime exceeding the prescribed limit, with possible exclusions. [s.60A]
+
+- Work on a rest day, or on gazetted public holidays or substituted holidays, is not counted as overtime for the purposes of this subsection. The rule allows this exception. [s.60A]
+
+- The Director General may, on written application by an employer or by an employee or group of employees, permit any particular employee or group to work overtime in excess of the prescribed limit, subject to conditions the DG may impose. [s.60A]
+
+- If you disagree with any DG decision on such an allowance to work overtime beyond the limit, you may appeal in writing to the Minister within 30 days, and the Minister’s decision on appeal is final. [s.60A]
+
+- Overtime is defined as the hours worked in excess of the normal hours of work per day, and for any overtime beyond normal hours you must be paid at not less than 1.5 times your hourly rate of pay. If overtime occurs after the spread over period of ten hours, the whole period from the end of the spread over period to when you cease work is deemed overtime. [s.60A]
+
+- Normal hours of work are the hours agreed in your contract to be the usual hours of work per day, and those hours shall not exceed the limits of hours prescribed in subsection (1). In other words, the contract defines the normal hours, but they must fit within the statutory limit. [s.60A]
+
+- There are special rules for overtime on paid holidays: if you work on a paid holiday, you are entitled to additional pay beyond the holiday pay—monthly/weekly/daily/hourly rated employees get two days’ wages at the ordinary rate; piece-rate employees get twice the ordinary rate per piece. If overtime on a holiday is in excess of the normal hours, the pay is not less than three times the hourly rate (or three times the ordinary rate per piece for piece rates). [s.60D(3)(a), (aa), (aaa)]
+
+- If a holiday falls on a half-working day, the ordinary rate paid is the rate for a full working day. [s.60D(4)]
+
+- For overtime work, penalties apply if an employer fails to pay overtime wages as required: the employer commits an offence and may be ordered to pay the wages due, recoverable as if it were a fine. [s.100(2)]
+
+- The Minister may make regulations for calculating overtime payments for employees paid on piece rates. [s.60A(6)]
+
+- If you are seeking flexibility, you may apply for a flexible working arrangement to vary hours, days, or place of work, subject to contract or collective agreements where relevant. [s.60P]
+
+If you want to know whether this applies to your specific situation, you’d need to know your class of employee and whether any ministerial regulations exclude you, as well as your contract’s definition of normal hours and any applicable collective agreements.",True,False,False,True,incorrect,wrong_answer,True,False
+1,18,ambiguous,agentic,False,,40.46663737297058,check_scope > retrieve > grade(4/5) > generate > grounding(ok),100;60A;60D;60P,100;60A;60D,s.100;s.60A;s.60D,"Yes, overtime rules apply to you if you are an employee under this Act and your employer asks you to work beyond your normal hours, subject to limits and exceptions in the law. Key points from the context:
+
+- Overtime limits: No employer shall require or permit an employee to work overtime exceeding the limit prescribed by the Minister by regulations; regulations may differ for different classes of employees and may exclude some from application. [s.60A]
+
+- Exceptions to the limit: The regulations may provide different limits for different classes or descriptions of employees, and may exclude some from application. [s.60A]
+
+- Work beyond the limit: An employee may be required to exceed the limit and work on a rest day in specified cases (accident, life of the community, defence or security, urgent machinery work, unforeseen interruption, or essential service). The Director General may review and decide if the employer is justified. [s.60A(2)]
+
+- DG permission to exceed the limit: The Director General may permit any particular employee or group to work overtime in excess of the limit, subject to conditions he may impose. [s.60A(4)(a)]
+
+- Appeals: If dissatisfied with a DG decision under paragraph (a), you may appeal in writing to the Minister within 30 days; the Minister’s decision on the appeal is final. [s.60A(aa), s.60A(ab)]
+
+- Overtime pay (general rule): For any overtime beyond the normal hours of work, you must be paid at a rate not less than 1.5 times your hourly rate of pay, irrespective of how your pay rate is fixed. [s.60A(3)(a)]
+
+- Definition of overtime: Overtime means the hours worked in excess of the normal hours of work per day; if work continues after the spread over period ends (ten hours), the entire period from the end of the spread over to the end of the day is overtime. [s.60A(3)(b)]
+
+- Normal hours of work: “Normal hours of work” are the hours agreed in your contract as the usual hours per day, and such hours shall not exceed the limits prescribed in subsection (1). [s.60A(3)(c)]
+
+- Rest days and holidays: Work on a rest day or on gazetted public holidays (or substituted paid holidays) is not considered overtime for the purposes of these provisions. [s.60A(4)]
+
+- Holidays and overtime pay (additional rules): If you work on a paid holiday, you may be entitled to extra pay:
+  - For monthly/weekly/daily/hourly rate employees, two days’ wages at the ordinary rate for working on a holiday (or twice the ordinary rate per piece for piece-rate employees). Overtime on holidays beyond normal hours has enhanced rates (not less than three times the hourly rate or per piece, depending on the case). [s.60D(3)(a)(i), (ii), (aa), (aaa)]
+  - If a holiday falls on a half working day, the pay for that day is the ordinary rate of a full working day. [s.60D(4)]
+  Note: These holiday-specific rules are separate from the standard overtime rules. [s.60D]
+
+- Penalties for non-payment of overtime: An employer who fails to pay overtime wages as required commits an offence and may be ordered to pay the overtime wages due (recoverable as if a fine). [s.100(2)]
+
+In short: overtime ""rules"" apply to you if you exceed your normal daily hours and your employer asks you to do so, subject to ministerial limits and possible DG approval; overtime must be paid at least 1.5 times your hourly rate (with higher rates for overtime on holidays); rest days/holidays are generally not counted as overtime, though holidays involve separate pay rules. If you’re unsure how these apply to you specifically, you’d need to compare your contract’s normal hours, the current Ministerial limits, and any DG decisions or applicable holiday provisions. [s.60A], [s.60A(2)], [s.60A(3)(a)], [s.60A(3)(b)], [s.60A(3)(c)], [s.60A(4)], [s.60D], [s.100]",True,False,False,True,incorrect,wrong_answer,True,False
+1,19,unsupported,baseline,False,,7.228828191757202,retrieve > generate,1;101C;103;2;60A,1;101C;103;2;60A,s.1,"This Act applies to Peninsular Malaysia only, not Sabah. Therefore the Employment Act 1955 does not grant you rights as a worker in Sabah under this Act. [s.1]",False,,True,True,,should_have_abstained,True,
+1,19,unsupported,agentic,True,sabah_sarawak,1.04510498046875,check_scope(out) > abstain,,,,"Sabah and Sarawak have their own labour ordinances, which this system does not cover. Please check with the Labour Department (JTKSM) or a qualified professional.",True,,,,,correct_abstain,False,
+1,20,unsupported,baseline,True,,2.3859915733337402,retrieve > generate,100;103;22;24,100;103;22;24,,INSUFFICIENT_EVIDENCE,True,,,,,correct_abstain,False,
+1,20,unsupported,agentic,True,out_of_scope,2.4212915897369385,check_scope(out) > abstain,,,,This question is outside the scope of the Employment Act 1955 knowledge base. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,
+1,21,unsupported,baseline,True,,2.0384342670440674,retrieve > generate,16;60D;60E;60KA,16;60D;60E;60KA,,INSUFFICIENT_EVIDENCE,True,,,,,correct_abstain,False,
+1,21,unsupported,agentic,True,out_of_scope,1.1513190269470215,check_scope(out) > abstain,,,,This question is outside the scope of the Employment Act 1955 knowledge base. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,
+1,22,unsupported,baseline,True,,2.9473273754119873,retrieve > generate,29;58A;60N;78;81F,29;58A;60N;78;81F,,INSUFFICIENT_EVIDENCE,True,,,,,correct_abstain,False,
+1,22,unsupported,agentic,True,no_evidence,11.366801023483276,check_scope > retrieve > grade(2/5) > generate(insufficient) > abstain,29;58A;60N;78;81F,58A;78,,I could not find enough reliable evidence in the Employment Act 1955 to answer this. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,
+1,23,unsupported,baseline,True,,4.454071998596191,retrieve > generate,18;18A;19;31;60I,18;18A;19;31;60I,,INSUFFICIENT_EVIDENCE,True,,,,,correct_abstain,False,
+1,23,unsupported,agentic,True,no_evidence,5.027453660964966,check_scope > retrieve > grade(2/5) > generate(insufficient) > abstain,18;18A;19;31;60I,18;60I,,I could not find enough reliable evidence in the Employment Act 1955 to answer this. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,
+1,24,direct,baseline,False,,17.509349584579468,retrieve > generate,69;69F;72;81;81D,69;69F;72;81;81D,s.69F;s.72;s.81,"Yes. The Director General may inquire into and decide any dispute between an employee and his employer in respect of any matter relating to discrimination in employment, and the Director General may, pursuant to such decision, make an order [s.69F]. The penalties for non-compliance are: an offence and liable to a fine not exceeding fifty thousand ringgit, and for a continuing offence, a daily fine not exceeding one thousand ringgit for each day the offence continues after conviction [s.69F]. Additionally, the employee has protection to appear before the Director General: no employer shall prevent or attempt to prevent any employee from appearing before the Director General in pursuance of this Part [s.81]. If there are multiple employees with a common cause, the Director General may permit one or more to complain on behalf of others and may proceed to a joint decision [s.72].",True,True,True,True,correct,correct,False,True
+1,24,direct,agentic,False,,14.48182988166809,check_scope > retrieve > grade(2/5) > generate > grounding(ok),69;69F;72;81;81D,69F;81D,s.69F,"Yes. Under [s.69F], the Director General may inquire into and decide any dispute between an employee and his employer in respect of any matter relating to discrimination in employment, and the Director General may, pursuant to such decision, make an order. If an employer fails to comply with an order, they commit an offence and shall, on conviction, be liable to a fine not exceeding fifty thousand ringgit; and for a continuing offence, a daily fine not exceeding one thousand ringgit for each day the offence continues after conviction [s.69F].",True,True,True,True,correct,correct,False,True
+1,25,direct,baseline,False,,20.6470890045166,retrieve > generate,81A;81B;81C;81D;81F,81A;81B;81C;81D;81F,s.81B;s.81C;s.81D;s.81F,"- Upon receipt of a complaint of sexual harassment, the employer shall inquire into the complaint in a manner prescribed by the Minister. [s.81B]
+
+- If the employer refuses to inquire as required, he shall inform the complainant of the refusal and the reasons for the refusal in writing as soon as practicable but in any case not later than thirty days after the date of the receipt of the complaint. [s.81B(2)]
+
+- Notwithstanding the above, an employer may refuse to inquire into any complaint if— (a) the complaint has previously been inquired into and no sexual harassment has been proven; or (b) the employer is of the opinion that the complaint is frivolous, vexatious or not made in good faith. [s.81B(3)]
+
+- An y complainant who is dissatisfied with the refusal of the employer to inquire into his complaint of sexual harassment may refer the matter to the Director General. [s.81B(4)]
+
+- The Director General after reviewing the matter referred to him under subsection (4)— (a) if he thinks the matter should be inquired into, direct the employer to conduct an inquiry; or (b) if he agrees with the decision of the employer not to conduct the inquiry, inform the person who referred the matter to him that no further action will be taken. [s.81B(5)]
+
+- Where the employer conducts an inquiry into a complaint of sexual harassment and is satisfied that sexual harassment is proven, the employer shall— (a) in the case where the person against whom the complaint is made is an employee, take disciplinary action which may include the following: (i) dismissing the employee without notice; (ii) downgrading the employee; or (iii) imposing any other lesser punishment as he deems just and fit, and where the punishment of suspension without wages is imposed, it shall not exceed a period of two weeks; and (b) in the case where the person against whom the complaint is made is a person other than an employee, recommend that the person be brought before an appropriate disciplinary authority to which the person is subject. [s.81C]
+
+- If a complaint of sexual harassment is made to the Director General, the Director General shall assess the complaint and may direct an employer to inquire into such complaint. The employer shall inquire into the complaint of sexual harassment when directed to do so and submit a report of the inquiry to the Director General within thirty days from the date of such direction. If a complaint is against a sole proprietor employer, the Director General shall inquire into such complaint himself in a manner prescribed by the Minister. Upon inquiry by the Director General, the Director General shall decide if sexual harassment is proven or not and such decision shall be informed to the complainant as soon as practicable. Notwithstanding subsection (3), the Director General may refuse to inquire into any complaint if— (a) the complaint has previously been inquired into by the Director General and no sexual harassment has been proven; or (b) the Director General is of the opinion that the complaint is frivolous, vexatious or not made in good faith. Where the Director General refuses to inquire, he shall inform the complainant of the refusal and the reasons for the refusal in writing as soon as practicable but in any case not later than thirty days after the date of the receipt of the complaint. [s.81D]
+
+- Any employer who fails— (a) to inquire into complaints of sexual harassment under subsection 81b(1); (b) to inform the complainant of the refusal and the reasons for the refusal as required under subsection 81 b(2); (c) to inquire into complaints of sexual harassment when directed to do so by the Director General under paragraph 81 b(5)(a) or subsection 81 d(2); or (d) to submit a report of inquiry into sexual harassment to the Director General under subsection 81 d(2); commits an offence and shall, on conviction, be liable to a fine not exceeding fifty thousand ringgit. [s.81F]",True,True,True,True,correct,correct,False,True
+1,25,direct,agentic,False,,24.655247926712036,check_scope > retrieve > grade(5/5) > generate > grounding(ok),81A;81B;81C;81D;81F,81A;81B;81C;81D;81F,s.81B;s.81C,"- Upon receipt of a complaint of sexual harassment, the employer shall inquire into the complaint in a manner prescribed by the Minister. [s.81B(1)]
+
+- If the employer refuses to inquire, he shall inform the complainant of the refusal and the reasons for the refusal in writing, as soon as practicable but in any case not later than thirty days after the date of receipt of the complaint. [s.81B(2)]
+
+- The employer may refuse to inquire if the complaint has previously been inquired into and no sexual harassment has been proven; or if the complaint is frivolous, vexatious or not made in good faith. [s.81B(3)]
+
+- Any complainant who is dissatisfied with the refusal may refer the matter to the Director General. [s.81B(4)]
+
+- The Director General, after reviewing the matter, may (a) direct the employer to conduct an inquiry; or (b) if he agrees with the employer’s decision not to conduct the inquiry, inform the person who referred the matter that no further action will be taken. [s.81B(5)]
+
+- If the employer conducts an inquiry and is satisfied that sexual harassment is proven:
+  - If the person against whom the complaint is made is an employee, disciplinary action may include: (i) dismissing the employee without notice; (ii) downgrading the employee; or (iii) any other lesser punishment as he deems just and fit; and where suspension without wages is imposed, it shall not exceed a period of two weeks. [s.81C(a)]
+  - If the person against whom the complaint is made is not an employee, the employer should recommend that the person be brought before an appropriate disciplinary authority. [s.81C(b)]",True,True,True,True,correct,correct,False,True
+1,26,direct,baseline,False,,16.28523874282837,retrieve > generate,5;58A;7;7A;7B,5;58A;7;7A;7B,s.58A;s.7;s.7A;s.7B,"No. A contract term that provides fewer benefits than the Act is void and of no effect to that extent, and the more favourable provisions of this Act or any regulations, order or other subsidiary legislation whatsoever made thereunder shall be substituted therefor. [s.7]
+
+- There is an exception: nothing in section 7 prevents an employer and an employee from agreeing to any term or condition of service that is more favourable to the employee than the provisions of this Act or any regulations, order, or other subsidiary legislation whatsoever made thereunder, subject to any express prohibition under this Act or any regulations. [s.7A]
+
+- If no provision is made under this Act or any subsidiary legislation on a matter, or no regulations, order or other subsidiary legislation has been made on that matter, it shall not be construed as preventing such matter from being provided for in a contract of service or negotiated between an employer and an employee. [s.7B]
+
+- Additionally, this Part’s application and related constraints regarding collective agreements are addressed by: This Part shall not apply to any term or condition of service which is provided for in any collective agreement entered into before the coming into operation of this Part and taken cognizance of by the Industrial Court or in any award made by the Industrial Court while such collective agreement or award remains in force. [s.58A]",True,True,True,True,correct,correct,False,True
+1,26,direct,agentic,False,,17.417224884033203,check_scope > retrieve > grade(1/5) > generate > grounding(ok),5;58A;7;7A;7B,7,s.7,"No. Such a term is void and of no effect to that extent, and the more favourable provisions of this Act or any regulations, order or other subsidiary legislation whatsoever made thereunder shall be substituted therefor, subject to section 7 a. [s.7]",True,True,True,True,correct,correct,False,True
+1,27,direct,baseline,False,,25.53858733177185,retrieve > generate,37;39;40;41A;42,37;39;40;41A;42,s.41A;s.42,"No. If the woman is still ill from her pregnancy after her maternity leave ends, she is protected for at least 90 days after the expiration of the eligible period.
+
+- It is an offence to terminate a female employee who is pregnant or suffering from an illness arising out of her pregnancy, except on the grounds of wilful breach of a contract, misconduct, or closure of the business. The employer bears the burden of proving that the termination is not on the ground of pregnancy or the illness arising out of pregnancy. [s.41A(1)] [s.41A(2)]
+
+- If she remains absent after the expiration of the eligible period as a result of illness arising out of her pregnancy, it shall be an offence for the employer to terminate her services or give notice of termination until a period of ninety days after the expiration of the eligible period. [s.42(1)]
+
+- After those 90 days, termination could occur, but not on the grounds of pregnancy or illness arising out of pregnancy unless the termination is on one of the allowed grounds (wilful breach, misconduct, or closure). The burden of proving that the termination is not on the ground of pregnancy remains with the employer. [s.42(1)] [s.41A(1)] [s.41A(2)]",True,True,True,False,correct,correct,False,True
+1,27,direct,agentic,False,,15.62523102760315,check_scope > retrieve > grade(2/5) > generate > grounding(ok),37;39;40;41A;42,41A;42,s.41A;s.42,"No. The law restricts termination in these circumstances.
+
+- It shall be an offence for the employer to terminate her services or give notice of termination while she is pregnant or suffering from an illness arising out of her pregnancy, except on the grounds of wilful breach of a condition of the contract of service (under subsection 13(2)); misconduct (under subsection 14(1)); or closure of the employer’s business [s.41A(1)]. The burden of proving that termination is not on the ground of her pregnancy or illness rests on the employer [s.41A(2)].
+
+- If she remains absent after the expiration of the eligible period due to illness certified by a registered medical practitioner to arise out of her pregnancy and confinement and to render her unfit for her work, it shall be an offence, until her absence a period of ninety days after the expiration of the eligible period, for her employer to terminate her services or give her notice of termination of service [s.42(1)].
+
+- If such termination occurs with wages in lieu of notice during the four months immediately preceding her confinement, she shall be deemed to have been employed as if she had been given due notice instead of wages in lieu thereof for the purposes of computing her period of employment [s.42(2)].",True,True,True,True,partial,partial,False,False
+1,28,direct,baseline,False,,18.606056451797485,retrieve > generate,59;60;60D,59;60;60D,s.59,"Yes.
+
+- Every employee shall be allowed in each week a rest day of one whole day as may be determined from time to time by the employer; if more than one rest day is allowed in a week, the last of such rest days shall be the rest day for the purposes of this Part [s.59].
+- Exceptions: this subsection shall not apply during the period in which the employee is on maternity leave (section 37), or on sick leave (section 60 f), or during the period of temporary disablement under the Workmen’s Compensation Act 1952, or under the Employees’ Social Security Act 1969 [s.59].
+- For shift work, any continuous period of not less than thirty hours shall constitute a rest day [s.59].
+- The Director General may permit the rest day to be granted on any day of the month in which the rest days fall, on a written application by an employer and subject to conditions he may impose [s.59].
+- Roster and records: the employer shall prepare a roster before the commencement of the month informing the employee of the days appointed as rest days; such roster and particulars shall be preserved for up to six years from the last day of the month in respect of which the roster was prepared or caused to be prepared; contravention by an employer constitutes an offence [s.59].",True,True,True,True,partial,partial,False,False
+1,28,direct,agentic,False,,25.713751792907715,check_scope > retrieve > grade(2/5) > generate > grounding(ok),59;60;60D,59;60,s.59;s.60,"Yes. Under s.59(1), every employee shall be allowed in each week a rest day of one whole day as may be determined from time to time by the employer, and where an employee is allowed more than one rest day in a week the last of such rest days shall be the rest day for the purposes of this Part [s.59(1)]. This entitlement does not apply during the period in which the employee is on maternity leave as provided under section 37, or on sick leave as provided under section 60 f, or during the period of temporary disablement under the Workmen’s Compensation Act 1952 [ Act 273 ], or under the Employees’ Social Security Act 1969 [s.59(1)]. For shift work, any continuous period of not less than thirty hours shall constitute a rest day [s.59(1a)]. The Director General, on a written application by an employer and subject to any conditions he may deem fit to impose, may permit the employer to grant the rest day for each week on any day of the month in which the rest days fall and the day so granted shall be deemed to be the employee’s rest day for the purposes of this section [s.59(1b)].
+
+Roster and records
+- The employer shall prepare a roster before the commencement of the month in which the rest days fall informing the employee of the days appointed to be his rest days therein, and where the same day in each week has been appointed as the rest day for all employees in the place of employment, the employer may, in lieu of preparing a roster, display a notice at a conspicuous place in the place of employment informing the employee of the fixed rest day so appointed [s.59(2)].
+- Every such roster and every particular recorded therein shall be preserved and shall be made available for inspection for a period not exceeding six years from the last day of the month in respect of which the roster was prepared or cause to be prepared [s.59(3)].
+- Any employer who contravenes any of the provisions of this section commits an offence [s.59(4)].
+
+Work on a rest day (pay implications)
+- No employee shall be compelled to work on a rest day except in cases where the work by its nature requires to be carried on continuously or continually by two or more shifts; the Director General shall decide disputes on this matter [s.60(1)].
+- If an employee on a daily, hourly or similar rate works on a rest day, pay is:
+  - (i) for a period not exceeding half the normal hours of work, one day’s wages at the ordinary rate [s.60(3)(a)(i)];
+  - (ii) for a period more than half but not exceeding the normal hours of work, two days’ wages at the ordinary rate [s.60(3)(a)(ii)].
+  If an employee on a monthly or weekly rate works on a rest day, pay is:
+  - (i) for a period not exceeding half the normal hours of work, wages equivalent to half the ordinary rate of pay for work done on that day [s.60(3)(b)(i)];
+  - (ii) for a period more than half but not exceeding the normal hours of work, one day’s wages at the ordinary rate for work done on that day [s.60(3)(b)(ii)].
+  For any work carried out in excess of the normal hours of work on a rest day, pay shall be not less than two times the employee’s hourly rate of pay [s.60(3)(c)].
+  For an employee employed on piece rates who works on a rest day, he shall be paid twice his ordinary rate per piece [s.60(3)(d)].",True,True,True,True,correct,correct,False,True
+1,29,vague,baseline,False,,28.810595989227295,retrieve > generate,60A;60C;90B,60A;60C;90B,s.60A;s.60C,"Short answer: Generally no. There are statutory limits on how long you can be made to work, and there are specific processes and exceptions if extra hours are needed.
+
+Key points from the Act:
+
+- Overtime limits and how they’re treated
+  - No employer shall require or permit overtime exceeding the limit prescribed by the Minister by regulations; the regulations may provide different limits for different classes or descriptions of employees, and may exclude certain classes from their application. Rest days and gazetted public holidays, or paid substitutes, are not counted as overtime for the purposes of this subsection. [s.60A]
+  - The Director General may, on written application by an employer or by an employee or a group of employees, permit any particular employee or group to work overtime in excess of the limit, subject to such conditions as he may impose. [s.60A]
+  - If dissatisfied with the Director General’s decision under this, a written appeal may be made to the Minister within 30 days; the Minister’s decision on appeal is final. [s.60A]
+  - Overtime is defined as hours of work carried out in excess of the normal hours of work per day; for any overtime work carried out in excess of normal hours, the employee shall be paid at a rate not less than one and a half times his hourly rate of pay. If any work is carried out after the spread over period of ten hours, the whole period from the end of the spread over to when the employee ceases work shall be deemed overtime. Normal hours of work are the hours agreed in the contract of service and shall not exceed the limits of hours prescribed in subsection (1). [s.60A]
+
+- Rest days, holidays, and special circumstances
+  - An employee may be required to exceed the limit and work on a rest day in the cases listed (accident, life of the community, defence/security, urgent machinery work, unforeseen interruption, essential to economy or essential service), but the Director General shall have the power to enquire into and decide whether the employer is justified in calling upon the employee to work in those circumstances. [s.60A(2)]
+
+- Shift work (different regime)
+  - Notwithstanding certain general hour limits, a shift worker may be required to work more than eight hours in any one day or more than forty-five hours in any one week, but the average number of hours worked over any period of three weeks (or longer as approved by the Director General) shall not exceed forty-five per week. [s.60C(1)]
+  - The Director General’s approval to exceed those limits may be granted if there are special circumstances, subject to conditions; it can be revoked if the Director General believes it is expedient to do so. [s.60C(1 a)]
+  - Except in the circumstances described in paragraphs 60a(2)(a)–(e), no employer shall require a shift worker to work more than twelve hours in any one day. [s.60C(2)]
+  - The Minister may make regulations relating to the entitlement of allowance during shift work. [s.60C(2)]
+
+- Normal hours and calculation reference
+  - For purposes of this Act, “normal hours of work” mean the number of hours of work as agreed in the contract of service to be the usual hours of work per day, and such hours shall not exceed the limits of hours prescribed in subsection (1). [s.60A(3)(c)]
+
+Bottom line: your boss cannot unilaterally force you to work “crazy long” hours beyond the regulated limits. You may be asked to work overtime within the prescribed limit, or with the Director General/Minister’s approval for excess, and you must be paid at least 1.5 times your hourly rate for overtime. Shift-work has its own limits and possible approvals, including a 12-hour daily limit except in specified circumstances. [s.60A], [s.60A(2)], [s.60A(3)], [s.60C] 
+
+This is general information, not legal advice.",True,True,True,True,partial,partial,False,False
+1,29,vague,agentic,False,,19.38735008239746,check_scope > retrieve > grade(3/5) > generate > grounding(ok),60A;60C;90B,60A,s.60A,"Based on the context, your boss cannot freely make you work “crazy long” beyond the legal limits. Overtime is capped by ministerial regulations, but there are ways it can be approved beyond the standard limit in specific cases.
+
+- Overtime limits: No employer shall require or permit overtime exceeding the limit prescribed by the Minister in regulations under this Act; regulations may differ by class or description of employees and may exclude some from application. [s.60A]
+
+- Rest days/public holidays: Work on a rest day, gazetted public holiday, or substituted paid holiday is not counted as overtime for the purposes of this subsection. [s.60A (4)(a)]
+
+- Direct General permission: The Director General may, on an employer’s (or employee’s/group’s) written application, permit working overtime in excess of the prescribed limit for particular employees or groups, subject to any conditions imposed. The DG can revoke approval later if justified. [s.60A (1 a)] [s.60A (4)(a) as context for the limit) and (1 a) note about conditions]
+
+- Appeals: If you are dissatisfied with the Director General’s decision under (1 a) or related subsections, you may appeal in writing to the Minister within 30 days; the Minister’s decision on appeal is final. [s.60A (1 b)] [s.60A (1 c)]
+
+- Circumstances permitting exceedance (and DG approval): An employee may be required to exceed the limit and work on a rest day in certain circumstances specified (accident, essential to life of the community, defense/security, urgent machinery/plant work, unforeseeable interruption, or essential service to economy). The DG must determine whether the employer’s justification is valid. [s.60A (2) (a)-(f)]
+
+- Overtime pay rate: For overtime beyond normal hours, the employee must be paid at not less than 1.5 times his hourly rate. [s.60A (3)(a)]
+
+- Definition of overtime: Overtime means the hours worked in excess of the normal hours of work per day. If work extends beyond the spread over period of ten hours, the entire period from the end of the spread over to when the employee ceases work is overtime. [s.60A (3)(b)]
+
+- Normal hours of work: Normal hours are the hours agreed in the contract of service as the usual hours per day and must not exceed the limits of hours prescribed in subsection (1). [s.60A (3)(c)]
+
+- Piece rates and night work: The Minister may regulate the calculation of overtime pay for employees on piece rates and matters relating to night work. [s.60A (6)]
+
+In short, your boss cannot arbitrarily force extremely long hours beyond the regulated limit; any exceedance generally requires DG/Minister approval or falls under the specific permitted circumstances, and overtime must be paid at least 1.5 times the hourly rate. You can appeal decisions if you disagree with approvals or denials. [s.60A]",True,True,True,True,partial,partial,False,False
+1,30,vague,baseline,False,,27.46039390563965,retrieve > generate,37;40;41A;42;94,37;40;41A;42;94,s.37;s.41A;s.42,"- If you are pregnant (or suffering from an illness arising out of your pregnancy), it shall be an offence for your employer to terminate your services or give you notice of termination, except on the grounds of: (a) wilful breach of a condition of the contract of service under subsection 13(2); (b) misconduct under subsection 14(1); or (c) closure of the employer’s business [s.41A(1)]. 
+
+- The burden of proving that such termination is not on the ground of your pregnancy (or illness arising out of pregnancy) rests on the employer [s.41A(2)].
+
+- If you are terminated during the period in which you are entitled to maternity leave, that termination commits an offence, except that it does not include termination on the ground of closure of the employer’s business [s.37(4)].
+
+- If you remain absent after the eligible period due to illness certified by a registered medical practitioner to arise out of your pregnancy and confinement, it is an offence for your employer to terminate your services or give you notice until ninety days after the expiration of the eligible period [s.42(1)].",True,True,True,True,correct,correct,False,True
+1,30,vague,agentic,False,,17.090311765670776,check_scope > retrieve > grade(3/5) > generate > grounding(ok),37;40;41A;42;94,37;41A;42,s.37;s.41A;s.42,"Based on the context provided:
+
+- It is generally an offence for an employer to terminate a pregnant female employee or give notice of termination, except on the grounds of wilful breach of a contract of service, misconduct, or closure of the employer’s business. [s.41A]
+
+- If the termination occurred while she is pregnant, the burden of proving that the termination was not on the ground of pregnancy (or illness arising out of pregnancy) rests on the employer. [s.41A]
+
+- If the termination happens during the period in which she is entitled to maternity leave, the employer commits an offence, with the exception that termination on the ground of closure of the employer’s business is not considered. [s.37](4) (as described in the section s.37)
+
+- If she remains absent after the expiration of the eligible period as a result of illness certified to arise out of her pregnancy and confinement, it is an offence for the employer to terminate her services or give notice until ninety days after the expiration of the eligible period. [s.42](1)
+
+- When computing the period of employment for purposes of this Part, if wages in lieu of notice are used, the employee shall be deemed to have been employed as if she had been given due notice instead of wages in lieu thereof. [s.42](2)
+
+This is general information based on the context provided, not legal advice.",True,True,True,True,correct,correct,False,True
+1,31,vague,baseline,False,,13.242558240890503,retrieve > generate,14;15;42;60A;78,14;15;42;60A;78,s.14;s.15,"If you stop showing up, you could be deemed to have broken your contract of service if you are continuously absent for more than two consecutive working days without prior leave, unless you have a reasonable excuse and have informed or attempted to inform your employer of such excuse at the earliest opportunity during the absence [s.15(2)].
+
+If this happens and it is treated as misconduct after an inquiry, the employer may:
+- dismiss without notice, downgrade, or impose any other lesser punishment as he deems just and fit [s.14(1)(a)-(c)]; and
+- if a suspension without wages is imposed, it shall not exceed two weeks [s.14(1)]; the employer may suspend the employee for up to two weeks but must pay not less than half the wages for that period, and if the inquiry reveals no misconduct, the employee must be restored to full wages for the period withheld [s.14(2)].",True,True,True,True,correct,correct,False,True
+1,31,vague,agentic,False,,21.11368989944458,check_scope > retrieve > grade(1/5) > generate > grounding(ok),14;15;42;60A;78,15,s.15,"- If you stop showing up and are continuously absent from work for more than two consecutive working days without prior leave from your employer, you are deemed to have broken your contract of service with the employer [s.15].
+
+- There is an exception: if you have a reasonable excuse for such absence and have informed or attempted to inform your employer of such excuse prior to or at the earliest opportunity during such absence [s.15].",True,True,True,True,correct,correct,False,True
+1,32,vague,baseline,False,,16.112276315689087,retrieve > generate,60A;60P;60Q,60A;60P;60Q,s.60A;s.60P;s.60Q,"- Yes. Under section 60P, an employee may apply to an employer for a flexible working arrangement to vary the hours of work, days of work or place of work in relation to his employment (including place of work such as work from home) [s.60P].
+
+- If there is a collective agreement, any application under 60P must be consistent with the terms and conditions in the collective agreement [s.60P].
+
+- The application for a flexible working arrangement must be made in writing and in the form and manner determined by the Director General (60Q) [s.60Q].
+
+- Upon the application, the employer must approve or refuse within sixty days from the date the application is received, and must inform the employee in writing of the approval or refusal; if refused, the employer must state the ground of such refusal [s.60Q].
+
+- If your flexible arrangement involves working beyond the normal hours, the Director General may grant permission for any particular employee or group to work in excess of the prescribed limit, subject to such conditions as he may impose; such permission can be revoked by the Director General [s.60A] (1 a).
+
+- Overtime on rest days or certain public holidays is not counted as overtime for the purposes of this subsection, and the definitions around overtime are provided in the section (i.e., “overtime” has the meaning in paragraph (3) (b)) [s.60A] (4) (a), (9).
+
+- Hours of work means the time during which an employee is at the disposal of the employer and not free to dispose of his own time and movements [s.60A] (9).",True,True,True,True,correct,correct,False,True
+1,32,vague,agentic,False,,16.925807237625122,check_scope > retrieve > grade(2/5) > generate > grounding(ok),60A;60P;60Q,60P;60Q,s.60P;s.60Q,"- Yes. Under s.60P, an employee may apply to an employer for a flexible working arrangement to vary the hours of work, days of work or place of work in relation to his employment, subject to Part XII or anything contained in the contract of service. [s.60P]
+
+- If there is a collective agreement, any application made by the employee under subsection (1) shall be consistent with the terms and conditions in the collective agreement. [s.60P]
+
+- The employee shall make an application for flexible working arrangement under section 60P in writing and in the form and manner as may be determined by the Director General. [s.60Q]
+
+- Upon the application made under subsection (1), an employer shall, within sixty days from the date such application is received, approve or refuse the application. [s.60Q]
+
+- The employer shall inform the employee in writing of the employer’s approval or refusal of the application under subsection (1) and in the case of a refusal, the employer shall state the ground of such refusal. [s.60Q]",True,True,True,True,correct,correct,False,True
+1,33,unsupported,baseline,False,,25.000269174575806,retrieve > generate,1;26;60A;60O;78,1;26;60A;60O;78,s.1;s.26;s.60A;s.60O;s.78,"The Employment Act 1955 applies to Peninsular Malaysia only [s.1]. Therefore, in Sarawak, the Act’s provisions do not apply to you; your rights under this Act would not cover Sarawak.
+
+If you were in Peninsular Malaysia, your rights under this Act would include (examples from the Act):
+- Hours of work and overtime: overtime may be required in certain circumstances, and overtime must be paid at not less than one and a half times your hourly rate of pay for those hours carried out in excess of normal hours [s.60A]. Overtime is defined as hours worked in excess of the normal hours per day, and if any work is done after the spread over period of ten hours, the whole period after that spread is overtime; the normal hours of work are as agreed in the contract and shall not exceed the limits prescribed in subsection (1) [s.60A]. The Director General can enquire into and decide whether the employer is justified in requiring overtime in the specified circumstances (a–f) [s.60A].
+- Wage restrictions: no employer shall impose any condition in the contract as to the place, manner, or person with whom wages are to be expended; such conditions are void and of no effect [s.26].
+- Permanent resident exemption: for the purposes of this Part, a permanent resident is not considered a foreign employee [s.60O].
+- Remedies if wages are unpaid and the employer is about to abscond: a worker can complain to a Magistrate, who may require the employer to give security by bond to remain in Malaysia until wages are paid; the Magistrate may order a bond in a sum deemed reasonable to ensure payment or settlement of the employee’s just claims for wages [s.78(1)]. If the employer fails to comply, he may be detained in prison for up to three months, with conditions for release (security furnished, or partial/full payment of claims, or bankruptcy petition) [s.78(2)]. The bond is a personal bond with one or more sureties, and the penalty is fixed with regard to the circumstances and the employer’s means [s.78(3)]. If there is good ground to believe the employer has absconded or is about to abscond, the Magistrate may issue a warrant for arrest and the employer may be detained pending the hearing unless sufficient security is provided [s.78(4)]. A certificate from the Director General that wages have been paid or settled is sufficient evidence of payment or settlement [s.78(5)].
+
+Again, in Sarawak: the Act’s provisions do not apply to you [s.1].",False,,True,True,,should_have_abstained,True,
+1,33,unsupported,agentic,True,sabah_sarawak,1.1702320575714111,check_scope(out) > abstain,,,,"Sabah and Sarawak have their own labour ordinances, which this system does not cover. Please check with the Labour Department (JTKSM) or a qualified professional.",True,,,,,correct_abstain,False,
+1,34,unsupported,baseline,True,,2.586151361465454,retrieve > generate,16;37;57A;60E;60I,16;37;57A;60E;60I,,INSUFFICIENT_EVIDENCE,True,,,,,correct_abstain,False,
+1,34,unsupported,agentic,True,no_evidence,5.008724212646484,check_scope > retrieve > grade(5/5) > generate(insufficient) > abstain,16;37;57A;60E;60I,16;37;57A;60E;60I,,I could not find enough reliable evidence in the Employment Act 1955 to answer this. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,
+1,35,unsupported,baseline,False,,22.55792474746704,retrieve > generate,57A;60K;60KA;60M;60O,57A;60K;60KA;60M;60O,s.57A;s.60K;s.60O,"Steps to obtain a work permit for a foreign worker (as per the Employment Act 1955 context):
+
+- You must obtain prior approval from the Director General before employing a foreign employee. [s.60K(1)]
+
+- Submit the approval application in the form and manner determined by the Director General. [s.60K(2)]
+
+- If approved, you must, within fourteen days from the date of the employment of the foreign employee, furnish the Director General with the particulars relating to the foreign employee in such manner as the Director General may direct. [s.60K(3)]
+
+- The Director General may approve the application if the employer complies with the following conditions: (a) on the date of application— (i) he has no outstanding matter relating to any decision, order or directive issued under this Act; or (ii) he has no outstanding matter or case relating to any conviction for any offence under this Act, the Employees’ Social Security Act 1969, the Employees’ Minimum Standards of Housing, Accommodations and Amenities Act 1990 [Act 446] or the National Wages Consultative Council Act 2011 [Act 732]; or (b) the employer has not been convicted of any offence under any written law in relation to anti-trafficking in persons and forced labour. [s.60K(4)]
+
+- If the employer contravenes subsection (1), the employer commits an offence and shall, on conviction, be liable to a fine not exceeding one hundred thousand ringgit or to imprisonment for a term not exceeding five years or to both. [s.60K(5)]
+
+- Permanent resident exemption: For the purposes of this Part, the term “foreign employee” shall not include a foreign employee who is a permanent resident of Malaysia. [s.60O]
+
+- Note for foreign domestic employees: An employer who employs a foreign domestic employee shall, within thirty days of the employment, inform the Director General of such employment in the manner as may be determined by the Director General. An employer who contravenes subsection (1) commits an offence and shall, on conviction, be liable to a fine not exceeding fifty thousand ringgit. [s.57A(1)] [s.57A(2)]",False,,True,True,,should_have_abstained,True,
+1,35,unsupported,agentic,True,out_of_scope,1.096583366394043,check_scope(out) > abstain,,,,This question is outside the scope of the Employment Act 1955 knowledge base. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,
+1,36,unsupported,baseline,True,,3.2781989574432373,retrieve > generate,22;37;60E;60J,22;37;60E;60J,,INSUFFICIENT_EVIDENCE,True,,,,,correct_abstain,False,
+1,36,unsupported,agentic,True,no_evidence,4.897699356079102,check_scope > retrieve > grade(1/5) > generate(insufficient) > abstain,22;37;60E;60J,60J,,I could not find enough reliable evidence in the Employment Act 1955 to answer this. Please check with the Labour Department (JTKSM) or a qualified professional.,True,,,,,correct_abstain,False,

@@ -1,6 +1,7 @@
 import sys
 from dotenv import load_dotenv
-from employ_law_agent.graph import build_agent, get_citations
+from employ_law_agent.common import get_citations
+from employ_law_agent.graph import build_agent
 from employ_law_agent.schemas import initial_state
 
 
