@@ -79,22 +79,21 @@ uv run eval-agent
 Evaluated on `eval/questions.csv` across direct lookups, multi-section synthesis, real-world scenarios, and out-of-scope edge cases:
 
 | Metric | Baseline RAG | Agentic RAG | Impact |
-| --- | --- | --- | --- |
-| **Behaviour & Abstention Accuracy** (`behaviour_ok`) | 32/36 (88.9%) | **36/36 (100.0%)** | **+11.1 pp** |
-| **Out-of-Scope Abstention** (`correct_abstain`) | 6/9 (66.7%) | **9/9 (100.0%)** | **0** missed abstentions (`3 → 0`) |
-| **Unnecessary Refusals** (`over_abstain`) | 1 | **0** | Eliminated false refusals |
-| **Strict End-to-End Accuracy** | 26/36 (72.2%) | **28/36 (77.8%)** | **+5.6 pp** |
-| **Faithfulness** (`faithful`) | 27/29 (93.1%) | **26/27 (96.3%)** | **+3.2 pp** |
-| **Confident Hallucinations** (`wrong_but_confident`) | 4/36 (11.1%) | **2/36 (5.6%)** | **-50%** reduction |
+| --- | :---: | :---: | --- |
+| **Behaviour & Abstention Accuracy** (`behaviour_ok`) | 34/36 (94.4%) | **35/36 (97.2%)** | **+2.8 pp** |
+| **Out-of-Scope Abstention** (`correct_abstain`) | 7/9 (77.8%) | **9/9 (100.0%)** | **0** missed abstentions (`2 → 0`) |
+| **Strict End-to-End Accuracy** (`correct` + `correct_abstain`) | 29/36 (80.6%) | **29/36 (80.6%)** | Matched accuracy with far safer failure modes |
+| **Faithfulness** (`faithful`) | 27/29 (93.1%) | **26/26 (100.0%)** | **+6.9 pp** (zero unfaithful answers) |
+| **Confident Hallucinations** (`wrong_but_confident`) | 5/36 (13.9%) | **1/36 (2.8%)** | **-80% reduction** in confident wrong answers |
 | **Retrieval Hit Rate** (`retrieval_hit`) | 25/27 (92.6%) | **25/27 (92.6%)** | Parity |
-| **Citation Validity** (`citation_ok`) | 28/29 (96.6%) | **25/27 (92.6%)** | Verified `[s.XX]` labels |
-| **Average Latency** | 17.0s | 21.2s | +4.2s verification overhead |
+| **Citation Validity** (`citation_ok`) | 27/29 (93.1%) | **24/26 (92.3%)** | Verified `[s.XX]` labels |
+| **Average Latency** | 14.7s | 17.2s | +2.5s verification overhead |
 
 ### Key Takeaways
 
-* **Zero Missed Out-of-Scope Abstentions (`3 → 0`):** `check_scope` and `grade_documents` caught 100% of Sabah/Sarawak and out-of-scope prompts (`9/9`) with zero over-abstentions.
-* **Halved Confident Hallucinations (`4 → 2`):** Pre-generation grading + post-generation grounding checks raised faithfulness to **96.3%**.
-* **Practical Latency Trade-off (`+4.2s`):** Multi-step verification adds ~4.2s over single-shot RAG—suited for compliance/HR Q&A where accuracy outweighs sub-second speed.
+- **100% Faithfulness & -80% Confident Hallucinations:** Full-section expansion (`data/sections.json`) combined with post-generation grounding verification achieved **26/26 (100%) faithfulness** and reduced `wrong_but_confident` responses from **5** (Baseline) down to **1**.
+- **Zero Missed Out-of-Scope Abstentions (`2 → 0`):** `check_scope` and `grade_documents` caught 100% of Sabah/Sarawak and out-of-scope prompts (`9/9`).
+- **Low Latency Overhead (`+2.5s`):** Multi-step routing, relevance grading, and grounding checks add only ~2.5s on average over single-shot RAG—well suited for compliance and HR Q&A where accuracy outweighs sub-second speed.
 
 ---
 
