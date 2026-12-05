@@ -109,3 +109,7 @@ Evaluated on `eval/questions.csv` across direct lookups, multi-section synthesis
 ## Disclaimer
 
 For educational and portfolio purposes only—not formal legal advice. Consult JTKSM or a qualified legal practitioner for specific employment matters.
+
+```
+
+```
