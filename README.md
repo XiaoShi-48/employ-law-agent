@@ -1,4 +1,3 @@
-```markdown
 # Corrective Agentic RAG for Malaysian Employment Law (`employ-law-agent`)
 
 A **Corrective RAG Agent** built with **LangGraph**, **ChromaDB**, and **Streamlit** that answers statutory questions strictly grounded in Malaysia's **Employment Act 1955 (Act 265, Reprint as at 1 August 2023)**.
