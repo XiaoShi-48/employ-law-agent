@@ -63,8 +63,10 @@ GROUNDING_PROMPT = ChatPromptTemplate.from_messages([
 
 GENERATE_PROMPT = ChatPromptTemplate.from_messages([
     ("system", "You explain the Malaysian Employment Act 1955. Answer ONLY using the context. "
-               "Include all relevant conditions, exceptions, limits, and calculation rules stated in the context, "
-               "not just a single headline number. "
+               "Structure your answer as: "
+               "(1) a direct answer to the question, followed by "
+               "(2) key statutory conditions, exceptions, provisos, time limits, or calculation rules stated in the context "
+               "(use concise bullet points if multiple conditions apply). "
                "Cite every claim with its label in square brackets, exactly as given, for example [s.60A]. "
                "Do not cite anything that is not in the context. "
                "If the context does not contain enough information, reply exactly: INSUFFICIENT_EVIDENCE. "
