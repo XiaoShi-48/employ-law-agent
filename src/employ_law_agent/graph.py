@@ -115,15 +115,36 @@ def _load_full_sections() -> dict[str, dict]:
     with sections_path.open(encoding="utf-8") as f:
         data = json.load(f)
 
-    items = data if isinstance(data, list) else data.values()
-    return {
-        str(s["section_no"]): {
-            "section_no": str(s["section_no"]),
-            "section_title": s.get("section_title", ""),
+    result = {}
+    if isinstance(data, dict):
+        for key, val in data.items():
+            if isinstance(val, dict):
+                sec_no = str(val.get("section_no") or val.get("section") or key)
+                result[sec_no] = {
+                    "section_no": sec_no,
+                    "section_title": val.get("section_title") or val.get("title", ""),
+                    "content": val.get("content") or val.get("text", ""),
+                }
+            else:
+                result[str(key)] = {
+                    "section_no": str(key),
+                    "section_title": "",
+                    "content": str(val),
+                }
+        return result
+
+    for s in data:
+        if not isinstance(s, dict):
+            continue
+        sec_no = str(s.get("section_no") or s.get("section") or s.get("id", ""))
+        if not sec_no:
+            continue
+        result[sec_no] = {
+            "section_no": sec_no,
+            "section_title": s.get("section_title") or s.get("title", ""),
             "content": s.get("content") or s.get("text", ""),
         }
-        for s in items
-    }
+    return result
 
 
 def grade_documents(state: GraphState) -> dict:
